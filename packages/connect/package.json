@@ -1,0 +1,13 @@
+{
+  "name": "@yoresee/doc-proto-connect",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["src"],
+  "exports": {
+    "./*": "./src/*"
+  },
+  "peerDependencies": {
+    "@bufbuild/protobuf": "^1.10.0",
+    "@connectrpc/connect": "^1.7.0"
+  }
+}

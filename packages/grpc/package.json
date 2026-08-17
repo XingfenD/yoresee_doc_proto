@@ -1,0 +1,13 @@
+{
+  "name": "@yoresee/doc-proto-grpc",
+  "version": "0.1.0",
+  "type": "commonjs",
+  "files": ["src"],
+  "exports": {
+    "./*": "./src/*"
+  },
+  "peerDependencies": {
+    "@grpc/grpc-js": "^1.12.0",
+    "google-protobuf": "^4.0.2"
+  }
+}
