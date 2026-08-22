@@ -44,6 +44,19 @@ jobs:
           git tag "v${{ steps.version.outputs.version }}"
           git push origin "v${{ steps.version.outputs.version }}"
 
+      - name: Sync package versions
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          node -e "
+            const fs = require('fs');
+            const v = '${{ steps.version.outputs.version }}';
+            for (const p of ['packages/connect/package.json', 'packages/grpc/package.json']) {
+              const pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+              pkg.version = v;
+              fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+            }
+          "
+
       - name: Publish @yoresee/doc-proto-connect
         if: steps.check.outputs.skip == 'false'
         working-directory: packages/connect
