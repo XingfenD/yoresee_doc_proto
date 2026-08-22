@@ -13,7 +13,13 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global = globalThis;
+var global = (function() {
+  if (this) { return this; }
+  if (typeof window !== 'undefined') { return window; }
+  if (typeof global !== 'undefined') { return global; }
+  if (typeof self !== 'undefined') { return self; }
+  return Function('return this')();
+}.call(null));
 
 goog.exportSymbol('proto.yoresee_doc.v1.AttachmentResponse', null, global);
 goog.exportSymbol('proto.yoresee_doc.v1.AuthLoginRequest', null, global);
@@ -3306,8 +3312,8 @@ proto.yoresee_doc.v1.BaseResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.yoresee_doc.v1.BaseResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-message: jspb.Message.getFieldWithDefault(msg, 2, "")
+    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    message: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -3320,7 +3326,7 @@ message: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.BaseResponse}
  */
 proto.yoresee_doc.v1.BaseResponse.deserializeBinary = function(bytes) {
@@ -3349,7 +3355,7 @@ proto.yoresee_doc.v1.BaseResponse.deserializeBinaryFromReader = function(msg, re
       msg.setCode(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setMessage(value);
       break;
     default:
@@ -3479,7 +3485,7 @@ proto.yoresee_doc.v1.HealthRequest.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.HealthRequest}
  */
 proto.yoresee_doc.v1.HealthRequest.deserializeBinary = function(bytes) {
@@ -3567,10 +3573,10 @@ proto.yoresee_doc.v1.HealthResponse.prototype.toObject = function(opt_includeIns
  */
 proto.yoresee_doc.v1.HealthResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-timestamp: jspb.Message.getFieldWithDefault(msg, 2, ""),
-status: jspb.Message.getFieldWithDefault(msg, 3, ""),
-version: jspb.Message.getFieldWithDefault(msg, 4, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    timestamp: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    status: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    version: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -3583,7 +3589,7 @@ version: jspb.Message.getFieldWithDefault(msg, 4, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.HealthResponse}
  */
 proto.yoresee_doc.v1.HealthResponse.deserializeBinary = function(bytes) {
@@ -3613,15 +3619,15 @@ proto.yoresee_doc.v1.HealthResponse.deserializeBinaryFromReader = function(msg, 
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTimestamp(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStatus(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setVersion(value);
       break;
     default:
@@ -3821,7 +3827,7 @@ proto.yoresee_doc.v1.SystemInfoRequest.toObject = function(includeInstance, msg)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SystemInfoRequest}
  */
 proto.yoresee_doc.v1.SystemInfoRequest.deserializeBinary = function(bytes) {
@@ -3909,9 +3915,9 @@ proto.yoresee_doc.v1.SystemInfoResponse.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.SystemInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-systemName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-systemRegisterMode: jspb.Message.getFieldWithDefault(msg, 3, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    systemName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    systemRegisterMode: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -3924,7 +3930,7 @@ systemRegisterMode: jspb.Message.getFieldWithDefault(msg, 3, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SystemInfoResponse}
  */
 proto.yoresee_doc.v1.SystemInfoResponse.deserializeBinary = function(bytes) {
@@ -3954,11 +3960,11 @@ proto.yoresee_doc.v1.SystemInfoResponse.deserializeBinaryFromReader = function(m
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSystemName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSystemRegisterMode(value);
       break;
     default:
@@ -4120,11 +4126,11 @@ proto.yoresee_doc.v1.UserGroupResponse.prototype.toObject = function(opt_include
  */
 proto.yoresee_doc.v1.UserGroupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-name: jspb.Message.getFieldWithDefault(msg, 2, ""),
-description: jspb.Message.getFieldWithDefault(msg, 3, ""),
-creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 4, ""),
-memberCount: jspb.Message.getFieldWithDefault(msg, 5, 0)
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    memberCount: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -4137,7 +4143,7 @@ memberCount: jspb.Message.getFieldWithDefault(msg, 5, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UserGroupResponse}
  */
 proto.yoresee_doc.v1.UserGroupResponse.deserializeBinary = function(bytes) {
@@ -4162,19 +4168,19 @@ proto.yoresee_doc.v1.UserGroupResponse.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorUserExternalId(value);
       break;
     case 5:
@@ -4377,14 +4383,14 @@ proto.yoresee_doc.v1.OrgNodeResponse.prototype.toObject = function(opt_includeIn
  */
 proto.yoresee_doc.v1.OrgNodeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-parentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-name: jspb.Message.getFieldWithDefault(msg, 3, ""),
-path: jspb.Message.getFieldWithDefault(msg, 4, ""),
-description: jspb.Message.getFieldWithDefault(msg, 5, ""),
-creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 6, ""),
-memberCount: jspb.Message.getFieldWithDefault(msg, 7, 0),
-childrenList: jspb.Message.toObjectList(msg.getChildrenList(),
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    path: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    memberCount: jspb.Message.getFieldWithDefault(msg, 7, 0),
+    childrenList: jspb.Message.toObjectList(msg.getChildrenList(),
     proto.yoresee_doc.v1.OrgNodeResponse.toObject, includeInstance)
   };
 
@@ -4398,7 +4404,7 @@ childrenList: jspb.Message.toObjectList(msg.getChildrenList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.OrgNodeResponse}
  */
 proto.yoresee_doc.v1.OrgNodeResponse.deserializeBinary = function(bytes) {
@@ -4423,27 +4429,27 @@ proto.yoresee_doc.v1.OrgNodeResponse.deserializeBinaryFromReader = function(msg,
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPath(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorUserExternalId(value);
       break;
     case 7:
@@ -4740,9 +4746,9 @@ proto.yoresee_doc.v1.ListUserGroupsRequest.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.ListUserGroupsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-keyword: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 2, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    keyword: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -4755,7 +4761,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListUserGroupsRequest}
  */
 proto.yoresee_doc.v1.ListUserGroupsRequest.deserializeBinary = function(bytes) {
@@ -4780,7 +4786,7 @@ proto.yoresee_doc.v1.ListUserGroupsRequest.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     case 2:
@@ -4955,10 +4961,10 @@ proto.yoresee_doc.v1.ListUserGroupsResponse.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.ListUserGroupsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-userGroupsList: jspb.Message.toObjectList(msg.getUserGroupsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    userGroupsList: jspb.Message.toObjectList(msg.getUserGroupsList(),
     proto.yoresee_doc.v1.UserGroupResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -4971,7 +4977,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListUserGroupsResponse}
  */
 proto.yoresee_doc.v1.ListUserGroupsResponse.deserializeBinary = function(bytes) {
@@ -5189,7 +5195,7 @@ proto.yoresee_doc.v1.GetUserGroupRequest.prototype.toObject = function(opt_inclu
  */
 proto.yoresee_doc.v1.GetUserGroupRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -5202,7 +5208,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetUserGroupRequest}
  */
 proto.yoresee_doc.v1.GetUserGroupRequest.deserializeBinary = function(bytes) {
@@ -5227,7 +5233,7 @@ proto.yoresee_doc.v1.GetUserGroupRequest.deserializeBinaryFromReader = function(
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -5319,8 +5325,8 @@ proto.yoresee_doc.v1.GetUserGroupResponse.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.GetUserGroupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-userGroup: (f = msg.getUserGroup()) && proto.yoresee_doc.v1.UserGroupResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    userGroup: (f = msg.getUserGroup()) && proto.yoresee_doc.v1.UserGroupResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -5333,7 +5339,7 @@ userGroup: (f = msg.getUserGroup()) && proto.yoresee_doc.v1.UserGroupResponse.to
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetUserGroupResponse}
  */
 proto.yoresee_doc.v1.GetUserGroupResponse.deserializeBinary = function(bytes) {
@@ -5528,9 +5534,9 @@ proto.yoresee_doc.v1.CreateUserGroupRequest.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.CreateUserGroupRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-name: jspb.Message.getFieldWithDefault(msg, 1, ""),
-description: jspb.Message.getFieldWithDefault(msg, 2, ""),
-memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ? undefined : f
+    name: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -5543,7 +5549,7 @@ memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ?
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateUserGroupRequest}
  */
 proto.yoresee_doc.v1.CreateUserGroupRequest.deserializeBinary = function(bytes) {
@@ -5568,15 +5574,15 @@ proto.yoresee_doc.v1.CreateUserGroupRequest.deserializeBinaryFromReader = functi
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addMemberUserExternalIds(value);
       break;
     default:
@@ -5737,8 +5743,8 @@ proto.yoresee_doc.v1.CreateUserGroupResponse.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.CreateUserGroupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -5751,7 +5757,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateUserGroupResponse}
  */
 proto.yoresee_doc.v1.CreateUserGroupResponse.deserializeBinary = function(bytes) {
@@ -5781,7 +5787,7 @@ proto.yoresee_doc.v1.CreateUserGroupResponse.deserializeBinaryFromReader = funct
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -5925,11 +5931,11 @@ proto.yoresee_doc.v1.UpdateUserGroupRequest.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.UpdateUserGroupRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-name: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-description: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-syncMembers: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    syncMembers: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+    memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -5942,7 +5948,7 @@ memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ?
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateUserGroupRequest}
  */
 proto.yoresee_doc.v1.UpdateUserGroupRequest.deserializeBinary = function(bytes) {
@@ -5967,15 +5973,15 @@ proto.yoresee_doc.v1.UpdateUserGroupRequest.deserializeBinaryFromReader = functi
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 4:
@@ -5983,7 +5989,7 @@ proto.yoresee_doc.v1.UpdateUserGroupRequest.deserializeBinaryFromReader = functi
       msg.setSyncMembers(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addMemberUserExternalIds(value);
       break;
     default:
@@ -6230,7 +6236,7 @@ proto.yoresee_doc.v1.UpdateUserGroupResponse.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.UpdateUserGroupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -6243,7 +6249,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateUserGroupResponse}
  */
 proto.yoresee_doc.v1.UpdateUserGroupResponse.deserializeBinary = function(bytes) {
@@ -6381,7 +6387,7 @@ proto.yoresee_doc.v1.DeleteUserGroupRequest.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.DeleteUserGroupRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -6394,7 +6400,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteUserGroupRequest}
  */
 proto.yoresee_doc.v1.DeleteUserGroupRequest.deserializeBinary = function(bytes) {
@@ -6419,7 +6425,7 @@ proto.yoresee_doc.v1.DeleteUserGroupRequest.deserializeBinaryFromReader = functi
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -6511,7 +6517,7 @@ proto.yoresee_doc.v1.DeleteUserGroupResponse.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.DeleteUserGroupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -6524,7 +6530,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteUserGroupResponse}
  */
 proto.yoresee_doc.v1.DeleteUserGroupResponse.deserializeBinary = function(bytes) {
@@ -6662,9 +6668,9 @@ proto.yoresee_doc.v1.ListUsersRequest.prototype.toObject = function(opt_includeI
  */
 proto.yoresee_doc.v1.ListUsersRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-keyword: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 2, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    keyword: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -6677,7 +6683,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListUsersRequest}
  */
 proto.yoresee_doc.v1.ListUsersRequest.deserializeBinary = function(bytes) {
@@ -6702,7 +6708,7 @@ proto.yoresee_doc.v1.ListUsersRequest.deserializeBinaryFromReader = function(msg
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     case 2:
@@ -6877,10 +6883,10 @@ proto.yoresee_doc.v1.ListUsersResponse.prototype.toObject = function(opt_include
  */
 proto.yoresee_doc.v1.ListUsersResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-usersList: jspb.Message.toObjectList(msg.getUsersList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    usersList: jspb.Message.toObjectList(msg.getUsersList(),
     proto.yoresee_doc.v1.UserResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -6893,7 +6899,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListUsersResponse}
  */
 proto.yoresee_doc.v1.ListUsersResponse.deserializeBinary = function(bytes) {
@@ -7111,10 +7117,10 @@ proto.yoresee_doc.v1.ListUserGroupMembersRequest.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.ListUserGroupMembersRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-keyword: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    keyword: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -7127,7 +7133,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListUserGroupMembersRequest}
  */
 proto.yoresee_doc.v1.ListUserGroupMembersRequest.deserializeBinary = function(bytes) {
@@ -7152,11 +7158,11 @@ proto.yoresee_doc.v1.ListUserGroupMembersRequest.deserializeBinaryFromReader = f
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     case 3:
@@ -7356,10 +7362,10 @@ proto.yoresee_doc.v1.ListUserGroupMembersResponse.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.ListUserGroupMembersResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-usersList: jspb.Message.toObjectList(msg.getUsersList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    usersList: jspb.Message.toObjectList(msg.getUsersList(),
     proto.yoresee_doc.v1.UserResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -7372,7 +7378,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListUserGroupMembersResponse}
  */
 proto.yoresee_doc.v1.ListUserGroupMembersResponse.deserializeBinary = function(bytes) {
@@ -7590,11 +7596,11 @@ proto.yoresee_doc.v1.ListOrgNodesRequest.prototype.toObject = function(opt_inclu
  */
 proto.yoresee_doc.v1.ListOrgNodesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-parentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-keyword: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0),
-includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    keyword: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0),
+    includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {
@@ -7607,7 +7613,7 @@ includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListOrgNodesRequest}
  */
 proto.yoresee_doc.v1.ListOrgNodesRequest.deserializeBinary = function(bytes) {
@@ -7632,11 +7638,11 @@ proto.yoresee_doc.v1.ListOrgNodesRequest.deserializeBinaryFromReader = function(
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     case 3:
@@ -7865,10 +7871,10 @@ proto.yoresee_doc.v1.ListOrgNodesResponse.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.ListOrgNodesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-orgNodesList: jspb.Message.toObjectList(msg.getOrgNodesList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    orgNodesList: jspb.Message.toObjectList(msg.getOrgNodesList(),
     proto.yoresee_doc.v1.OrgNodeResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -7881,7 +7887,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListOrgNodesResponse}
  */
 proto.yoresee_doc.v1.ListOrgNodesResponse.deserializeBinary = function(bytes) {
@@ -8099,8 +8105,8 @@ proto.yoresee_doc.v1.GetOrgNodeRequest.prototype.toObject = function(opt_include
  */
 proto.yoresee_doc.v1.GetOrgNodeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -8113,7 +8119,7 @@ includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetOrgNodeRequest}
  */
 proto.yoresee_doc.v1.GetOrgNodeRequest.deserializeBinary = function(bytes) {
@@ -8138,7 +8144,7 @@ proto.yoresee_doc.v1.GetOrgNodeRequest.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
@@ -8259,8 +8265,8 @@ proto.yoresee_doc.v1.GetOrgNodeResponse.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.GetOrgNodeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-orgNode: (f = msg.getOrgNode()) && proto.yoresee_doc.v1.OrgNodeResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    orgNode: (f = msg.getOrgNode()) && proto.yoresee_doc.v1.OrgNodeResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -8273,7 +8279,7 @@ orgNode: (f = msg.getOrgNode()) && proto.yoresee_doc.v1.OrgNodeResponse.toObject
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetOrgNodeResponse}
  */
 proto.yoresee_doc.v1.GetOrgNodeResponse.deserializeBinary = function(bytes) {
@@ -8468,10 +8474,10 @@ proto.yoresee_doc.v1.CreateOrgNodeRequest.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.CreateOrgNodeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-name: jspb.Message.getFieldWithDefault(msg, 1, ""),
-description: jspb.Message.getFieldWithDefault(msg, 2, ""),
-parentExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
-memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 4)) == null ? undefined : f
+    name: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 4)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -8484,7 +8490,7 @@ memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 4)) == null ?
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateOrgNodeRequest}
  */
 proto.yoresee_doc.v1.CreateOrgNodeRequest.deserializeBinary = function(bytes) {
@@ -8509,19 +8515,19 @@ proto.yoresee_doc.v1.CreateOrgNodeRequest.deserializeBinaryFromReader = function
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addMemberUserExternalIds(value);
       break;
     default:
@@ -8707,8 +8713,8 @@ proto.yoresee_doc.v1.CreateOrgNodeResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.CreateOrgNodeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -8721,7 +8727,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateOrgNodeResponse}
  */
 proto.yoresee_doc.v1.CreateOrgNodeResponse.deserializeBinary = function(bytes) {
@@ -8751,7 +8757,7 @@ proto.yoresee_doc.v1.CreateOrgNodeResponse.deserializeBinaryFromReader = functio
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -8895,11 +8901,11 @@ proto.yoresee_doc.v1.UpdateOrgNodeRequest.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.UpdateOrgNodeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-name: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-description: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-syncMembers: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    syncMembers: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+    memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -8912,7 +8918,7 @@ memberUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ?
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateOrgNodeRequest}
  */
 proto.yoresee_doc.v1.UpdateOrgNodeRequest.deserializeBinary = function(bytes) {
@@ -8937,15 +8943,15 @@ proto.yoresee_doc.v1.UpdateOrgNodeRequest.deserializeBinaryFromReader = function
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 4:
@@ -8953,7 +8959,7 @@ proto.yoresee_doc.v1.UpdateOrgNodeRequest.deserializeBinaryFromReader = function
       msg.setSyncMembers(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addMemberUserExternalIds(value);
       break;
     default:
@@ -9200,7 +9206,7 @@ proto.yoresee_doc.v1.UpdateOrgNodeResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.UpdateOrgNodeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9213,7 +9219,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateOrgNodeResponse}
  */
 proto.yoresee_doc.v1.UpdateOrgNodeResponse.deserializeBinary = function(bytes) {
@@ -9351,7 +9357,7 @@ proto.yoresee_doc.v1.DeleteOrgNodeRequest.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.DeleteOrgNodeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -9364,7 +9370,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteOrgNodeRequest}
  */
 proto.yoresee_doc.v1.DeleteOrgNodeRequest.deserializeBinary = function(bytes) {
@@ -9389,7 +9395,7 @@ proto.yoresee_doc.v1.DeleteOrgNodeRequest.deserializeBinaryFromReader = function
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -9481,7 +9487,7 @@ proto.yoresee_doc.v1.DeleteOrgNodeResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.DeleteOrgNodeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9494,7 +9500,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteOrgNodeResponse}
  */
 proto.yoresee_doc.v1.DeleteOrgNodeResponse.deserializeBinary = function(bytes) {
@@ -9632,8 +9638,8 @@ proto.yoresee_doc.v1.MoveOrgNodeRequest.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.MoveOrgNodeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-newParentExternalId: jspb.Message.getFieldWithDefault(msg, 2, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    newParentExternalId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -9646,7 +9652,7 @@ newParentExternalId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.MoveOrgNodeRequest}
  */
 proto.yoresee_doc.v1.MoveOrgNodeRequest.deserializeBinary = function(bytes) {
@@ -9671,11 +9677,11 @@ proto.yoresee_doc.v1.MoveOrgNodeRequest.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNewParentExternalId(value);
       break;
     default:
@@ -9792,7 +9798,7 @@ proto.yoresee_doc.v1.MoveOrgNodeResponse.prototype.toObject = function(opt_inclu
  */
 proto.yoresee_doc.v1.MoveOrgNodeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9805,7 +9811,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.MoveOrgNodeResponse}
  */
 proto.yoresee_doc.v1.MoveOrgNodeResponse.deserializeBinary = function(bytes) {
@@ -9943,10 +9949,10 @@ proto.yoresee_doc.v1.ListOrgNodeMembersRequest.prototype.toObject = function(opt
  */
 proto.yoresee_doc.v1.ListOrgNodeMembersRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-keyword: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    keyword: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -9959,7 +9965,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListOrgNodeMembersRequest}
  */
 proto.yoresee_doc.v1.ListOrgNodeMembersRequest.deserializeBinary = function(bytes) {
@@ -9984,11 +9990,11 @@ proto.yoresee_doc.v1.ListOrgNodeMembersRequest.deserializeBinaryFromReader = fun
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     case 3:
@@ -10188,10 +10194,10 @@ proto.yoresee_doc.v1.ListOrgNodeMembersResponse.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.ListOrgNodeMembersResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-usersList: jspb.Message.toObjectList(msg.getUsersList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    usersList: jspb.Message.toObjectList(msg.getUsersList(),
     proto.yoresee_doc.v1.UserResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -10204,7 +10210,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListOrgNodeMembersResponse}
  */
 proto.yoresee_doc.v1.ListOrgNodeMembersResponse.deserializeBinary = function(bytes) {
@@ -10422,9 +10428,9 @@ proto.yoresee_doc.v1.SettingOption.prototype.toObject = function(opt_includeInst
  */
 proto.yoresee_doc.v1.SettingOption.toObject = function(includeInstance, msg) {
   var f, obj = {
-label: jspb.Message.getFieldWithDefault(msg, 1, ""),
-labelKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
-value: jspb.Message.getFieldWithDefault(msg, 3, "")
+    label: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    labelKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    value: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -10437,7 +10443,7 @@ value: jspb.Message.getFieldWithDefault(msg, 3, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SettingOption}
  */
 proto.yoresee_doc.v1.SettingOption.deserializeBinary = function(bytes) {
@@ -10462,15 +10468,15 @@ proto.yoresee_doc.v1.SettingOption.deserializeBinaryFromReader = function(msg, r
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLabel(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLabelKey(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setValue(value);
       break;
     default:
@@ -10619,11 +10625,11 @@ proto.yoresee_doc.v1.SettingUI.prototype.toObject = function(opt_includeInstance
  */
 proto.yoresee_doc.v1.SettingUI.toObject = function(includeInstance, msg) {
   var f, obj = {
-component: jspb.Message.getFieldWithDefault(msg, 1, ""),
-optionsList: jspb.Message.toObjectList(msg.getOptionsList(),
+    component: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    optionsList: jspb.Message.toObjectList(msg.getOptionsList(),
     proto.yoresee_doc.v1.SettingOption.toObject, includeInstance),
-placeholder: jspb.Message.getFieldWithDefault(msg, 3, ""),
-placeholderKey: jspb.Message.getFieldWithDefault(msg, 4, "")
+    placeholder: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    placeholderKey: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -10636,7 +10642,7 @@ placeholderKey: jspb.Message.getFieldWithDefault(msg, 4, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SettingUI}
  */
 proto.yoresee_doc.v1.SettingUI.deserializeBinary = function(bytes) {
@@ -10661,7 +10667,7 @@ proto.yoresee_doc.v1.SettingUI.deserializeBinaryFromReader = function(msg, reade
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setComponent(value);
       break;
     case 2:
@@ -10670,11 +10676,11 @@ proto.yoresee_doc.v1.SettingUI.deserializeBinaryFromReader = function(msg, reade
       msg.addOptions(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPlaceholder(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPlaceholderKey(value);
       break;
     default:
@@ -10862,17 +10868,17 @@ proto.yoresee_doc.v1.SettingItem.prototype.toObject = function(opt_includeInstan
  */
 proto.yoresee_doc.v1.SettingItem.toObject = function(includeInstance, msg) {
   var f, obj = {
-key: jspb.Message.getFieldWithDefault(msg, 1, ""),
-label: jspb.Message.getFieldWithDefault(msg, 2, ""),
-labelKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
-description: jspb.Message.getFieldWithDefault(msg, 4, ""),
-descriptionKey: jspb.Message.getFieldWithDefault(msg, 5, ""),
-type: jspb.Message.getFieldWithDefault(msg, 6, ""),
-ui: (f = msg.getUi()) && proto.yoresee_doc.v1.SettingUI.toObject(includeInstance, f),
-value: jspb.Message.getFieldWithDefault(msg, 8, ""),
-defaultValue: jspb.Message.getFieldWithDefault(msg, 9, ""),
-required: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
-readonly: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
+    key: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    label: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    labelKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    descriptionKey: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    ui: (f = msg.getUi()) && proto.yoresee_doc.v1.SettingUI.toObject(includeInstance, f),
+    value: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    defaultValue: jspb.Message.getFieldWithDefault(msg, 9, ""),
+    required: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
+    readonly: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
   };
 
   if (includeInstance) {
@@ -10885,7 +10891,7 @@ readonly: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SettingItem}
  */
 proto.yoresee_doc.v1.SettingItem.deserializeBinary = function(bytes) {
@@ -10910,27 +10916,27 @@ proto.yoresee_doc.v1.SettingItem.deserializeBinaryFromReader = function(msg, rea
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKey(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLabel(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLabelKey(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescriptionKey(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setType(value);
       break;
     case 7:
@@ -10939,11 +10945,11 @@ proto.yoresee_doc.v1.SettingItem.deserializeBinaryFromReader = function(msg, rea
       msg.setUi(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setValue(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDefaultValue(value);
       break;
     case 10:
@@ -11320,10 +11326,10 @@ proto.yoresee_doc.v1.SettingGroup.prototype.toObject = function(opt_includeInsta
  */
 proto.yoresee_doc.v1.SettingGroup.toObject = function(includeInstance, msg) {
   var f, obj = {
-key: jspb.Message.getFieldWithDefault(msg, 1, ""),
-title: jspb.Message.getFieldWithDefault(msg, 2, ""),
-titleKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
-itemsList: jspb.Message.toObjectList(msg.getItemsList(),
+    key: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    title: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    titleKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    itemsList: jspb.Message.toObjectList(msg.getItemsList(),
     proto.yoresee_doc.v1.SettingItem.toObject, includeInstance)
   };
 
@@ -11337,7 +11343,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SettingGroup}
  */
 proto.yoresee_doc.v1.SettingGroup.deserializeBinary = function(bytes) {
@@ -11362,15 +11368,15 @@ proto.yoresee_doc.v1.SettingGroup.deserializeBinaryFromReader = function(msg, re
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKey(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitleKey(value);
       break;
     case 4:
@@ -11563,7 +11569,7 @@ proto.yoresee_doc.v1.GetSettingsRequest.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.GetSettingsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-scene: jspb.Message.getFieldWithDefault(msg, 1, "")
+    scene: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -11576,7 +11582,7 @@ scene: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetSettingsRequest}
  */
 proto.yoresee_doc.v1.GetSettingsRequest.deserializeBinary = function(bytes) {
@@ -11601,7 +11607,7 @@ proto.yoresee_doc.v1.GetSettingsRequest.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setScene(value);
       break;
     default:
@@ -11700,8 +11706,8 @@ proto.yoresee_doc.v1.GetSettingsResponse.prototype.toObject = function(opt_inclu
  */
 proto.yoresee_doc.v1.GetSettingsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-groupsList: jspb.Message.toObjectList(msg.getGroupsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    groupsList: jspb.Message.toObjectList(msg.getGroupsList(),
     proto.yoresee_doc.v1.SettingGroup.toObject, includeInstance)
   };
 
@@ -11715,7 +11721,7 @@ groupsList: jspb.Message.toObjectList(msg.getGroupsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetSettingsResponse}
  */
 proto.yoresee_doc.v1.GetSettingsResponse.deserializeBinary = function(bytes) {
@@ -11904,8 +11910,8 @@ proto.yoresee_doc.v1.SettingUpdate.prototype.toObject = function(opt_includeInst
  */
 proto.yoresee_doc.v1.SettingUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-key: jspb.Message.getFieldWithDefault(msg, 1, ""),
-value: jspb.Message.getFieldWithDefault(msg, 2, "")
+    key: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    value: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -11918,7 +11924,7 @@ value: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SettingUpdate}
  */
 proto.yoresee_doc.v1.SettingUpdate.deserializeBinary = function(bytes) {
@@ -11943,11 +11949,11 @@ proto.yoresee_doc.v1.SettingUpdate.deserializeBinaryFromReader = function(msg, r
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKey(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setValue(value);
       break;
     default:
@@ -12071,7 +12077,7 @@ proto.yoresee_doc.v1.UpdateSettingsRequest.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.UpdateSettingsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-updatesList: jspb.Message.toObjectList(msg.getUpdatesList(),
+    updatesList: jspb.Message.toObjectList(msg.getUpdatesList(),
     proto.yoresee_doc.v1.SettingUpdate.toObject, includeInstance)
   };
 
@@ -12085,7 +12091,7 @@ updatesList: jspb.Message.toObjectList(msg.getUpdatesList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateSettingsRequest}
  */
 proto.yoresee_doc.v1.UpdateSettingsRequest.deserializeBinary = function(bytes) {
@@ -12224,7 +12230,7 @@ proto.yoresee_doc.v1.UpdateSettingsResponse.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.UpdateSettingsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -12237,7 +12243,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateSettingsResponse}
  */
 proto.yoresee_doc.v1.UpdateSettingsResponse.deserializeBinary = function(bytes) {
@@ -12375,11 +12381,11 @@ proto.yoresee_doc.v1.UpdateUserRequest.prototype.toObject = function(opt_include
  */
 proto.yoresee_doc.v1.UpdateUserRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-username: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-email: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-nickname: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-status: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    username: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    email: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    nickname: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    status: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -12392,7 +12398,7 @@ status: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateUserRequest}
  */
 proto.yoresee_doc.v1.UpdateUserRequest.deserializeBinary = function(bytes) {
@@ -12417,19 +12423,19 @@ proto.yoresee_doc.v1.UpdateUserRequest.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsername(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNickname(value);
       break;
     case 5:
@@ -12697,7 +12703,7 @@ proto.yoresee_doc.v1.UpdateUserResponse.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.UpdateUserResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -12710,7 +12716,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateUserResponse}
  */
 proto.yoresee_doc.v1.UpdateUserResponse.deserializeBinary = function(bytes) {
@@ -12848,8 +12854,8 @@ proto.yoresee_doc.v1.AuthLoginRequest.prototype.toObject = function(opt_includeI
  */
 proto.yoresee_doc.v1.AuthLoginRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-email: jspb.Message.getFieldWithDefault(msg, 1, ""),
-password: jspb.Message.getFieldWithDefault(msg, 2, "")
+    email: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    password: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -12862,7 +12868,7 @@ password: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.AuthLoginRequest}
  */
 proto.yoresee_doc.v1.AuthLoginRequest.deserializeBinary = function(bytes) {
@@ -12887,11 +12893,11 @@ proto.yoresee_doc.v1.AuthLoginRequest.deserializeBinaryFromReader = function(msg
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPassword(value);
       break;
     default:
@@ -13008,9 +13014,9 @@ proto.yoresee_doc.v1.AuthLoginResponse.prototype.toObject = function(opt_include
  */
 proto.yoresee_doc.v1.AuthLoginResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-token: jspb.Message.getFieldWithDefault(msg, 2, ""),
-user: (f = msg.getUser()) && proto.yoresee_doc.v1.UserResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    token: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    user: (f = msg.getUser()) && proto.yoresee_doc.v1.UserResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -13023,7 +13029,7 @@ user: (f = msg.getUser()) && proto.yoresee_doc.v1.UserResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.AuthLoginResponse}
  */
 proto.yoresee_doc.v1.AuthLoginResponse.deserializeBinary = function(bytes) {
@@ -13053,7 +13059,7 @@ proto.yoresee_doc.v1.AuthLoginResponse.deserializeBinaryFromReader = function(ms
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setToken(value);
       break;
     case 3:
@@ -13240,10 +13246,10 @@ proto.yoresee_doc.v1.AuthRegisterRequest.prototype.toObject = function(opt_inclu
  */
 proto.yoresee_doc.v1.AuthRegisterRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-username: jspb.Message.getFieldWithDefault(msg, 1, ""),
-password: jspb.Message.getFieldWithDefault(msg, 2, ""),
-email: jspb.Message.getFieldWithDefault(msg, 3, ""),
-invitationCode: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
+    username: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    password: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    email: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    invitationCode: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -13256,7 +13262,7 @@ invitationCode: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.AuthRegisterRequest}
  */
 proto.yoresee_doc.v1.AuthRegisterRequest.deserializeBinary = function(bytes) {
@@ -13281,19 +13287,19 @@ proto.yoresee_doc.v1.AuthRegisterRequest.deserializeBinaryFromReader = function(
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsername(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPassword(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setInvitationCode(value);
       break;
     default:
@@ -13478,7 +13484,7 @@ proto.yoresee_doc.v1.AuthRegisterResponse.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.AuthRegisterResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -13491,7 +13497,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.AuthRegisterResponse}
  */
 proto.yoresee_doc.v1.AuthRegisterResponse.deserializeBinary = function(bytes) {
@@ -13629,14 +13635,14 @@ proto.yoresee_doc.v1.UpdateProfileRequest.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.UpdateProfileRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-username: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-email: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-nickname: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-password: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-avatar: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-avatarFile: msg.getAvatarFile_asB64(),
-avatarFilename: (f = jspb.Message.getField(msg, 7)) == null ? undefined : f,
-avatarContentType: (f = jspb.Message.getField(msg, 8)) == null ? undefined : f
+    username: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    email: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    nickname: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    password: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    avatar: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    avatarFile: msg.getAvatarFile_asB64(),
+    avatarFilename: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    avatarContentType: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -13649,7 +13655,7 @@ avatarContentType: (f = jspb.Message.getField(msg, 8)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateProfileRequest}
  */
 proto.yoresee_doc.v1.UpdateProfileRequest.deserializeBinary = function(bytes) {
@@ -13674,23 +13680,23 @@ proto.yoresee_doc.v1.UpdateProfileRequest.deserializeBinaryFromReader = function
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsername(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNickname(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPassword(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatar(value);
       break;
     case 6:
@@ -13698,11 +13704,11 @@ proto.yoresee_doc.v1.UpdateProfileRequest.deserializeBinaryFromReader = function
       msg.setAvatarFile(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatarFilename(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatarContentType(value);
       break;
     default:
@@ -14137,8 +14143,8 @@ proto.yoresee_doc.v1.UpdateProfileResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.UpdateProfileResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-user: (f = msg.getUser()) && proto.yoresee_doc.v1.UserResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    user: (f = msg.getUser()) && proto.yoresee_doc.v1.UserResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -14151,7 +14157,7 @@ user: (f = msg.getUser()) && proto.yoresee_doc.v1.UserResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateProfileResponse}
  */
 proto.yoresee_doc.v1.UpdateProfileResponse.deserializeBinary = function(bytes) {
@@ -14339,7 +14345,7 @@ proto.yoresee_doc.v1.QuerySideBarDisplayRequest.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.QuerySideBarDisplayRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-scene: jspb.Message.getFieldWithDefault(msg, 1, "")
+    scene: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -14352,7 +14358,7 @@ scene: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.QuerySideBarDisplayRequest}
  */
 proto.yoresee_doc.v1.QuerySideBarDisplayRequest.deserializeBinary = function(bytes) {
@@ -14377,7 +14383,7 @@ proto.yoresee_doc.v1.QuerySideBarDisplayRequest.deserializeBinaryFromReader = fu
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setScene(value);
       break;
     default:
@@ -14476,8 +14482,8 @@ proto.yoresee_doc.v1.QuerySideBarDisplayResponse.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.QuerySideBarDisplayResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-displayTabsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    displayTabsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -14490,7 +14496,7 @@ displayTabsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.QuerySideBarDisplayResponse}
  */
 proto.yoresee_doc.v1.QuerySideBarDisplayResponse.deserializeBinary = function(bytes) {
@@ -14520,7 +14526,7 @@ proto.yoresee_doc.v1.QuerySideBarDisplayResponse.deserializeBinaryFromReader = f
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addDisplayTabs(value);
       break;
     default:
@@ -14689,7 +14695,7 @@ proto.yoresee_doc.v1.QueryTopNavDisplayRequest.toObject = function(includeInstan
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.QueryTopNavDisplayRequest}
  */
 proto.yoresee_doc.v1.QueryTopNavDisplayRequest.deserializeBinary = function(bytes) {
@@ -14784,8 +14790,8 @@ proto.yoresee_doc.v1.QueryTopNavDisplayResponse.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.QueryTopNavDisplayResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-displayMenusList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    displayMenusList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -14798,7 +14804,7 @@ displayMenusList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefine
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.QueryTopNavDisplayResponse}
  */
 proto.yoresee_doc.v1.QueryTopNavDisplayResponse.deserializeBinary = function(bytes) {
@@ -14828,7 +14834,7 @@ proto.yoresee_doc.v1.QueryTopNavDisplayResponse.deserializeBinaryFromReader = fu
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addDisplayMenus(value);
       break;
     default:
@@ -14991,19 +14997,19 @@ proto.yoresee_doc.v1.DocumentResponse.prototype.toObject = function(opt_includeI
  */
 proto.yoresee_doc.v1.DocumentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-title: jspb.Message.getFieldWithDefault(msg, 2, ""),
-type: jspb.Message.getFieldWithDefault(msg, 3, 0),
-summary: jspb.Message.getFieldWithDefault(msg, 4, ""),
-tagsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
-viewCount: jspb.Message.getFieldWithDefault(msg, 7, 0),
-editCount: jspb.Message.getFieldWithDefault(msg, 8, 0),
-createdAt: jspb.Message.getFieldWithDefault(msg, 9, ""),
-updatedAt: jspb.Message.getFieldWithDefault(msg, 10, ""),
-childrenList: jspb.Message.toObjectList(msg.getChildrenList(),
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    title: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    summary: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    tagsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
+    viewCount: jspb.Message.getFieldWithDefault(msg, 7, 0),
+    editCount: jspb.Message.getFieldWithDefault(msg, 8, 0),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 9, ""),
+    updatedAt: jspb.Message.getFieldWithDefault(msg, 10, ""),
+    childrenList: jspb.Message.toObjectList(msg.getChildrenList(),
     proto.yoresee_doc.v1.DocumentResponse.toObject, includeInstance),
-hasChildren: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
-isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 13, false)
+    hasChildren: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 13, false)
   };
 
   if (includeInstance) {
@@ -15016,7 +15022,7 @@ isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 13, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DocumentResponse}
  */
 proto.yoresee_doc.v1.DocumentResponse.deserializeBinary = function(bytes) {
@@ -15041,11 +15047,11 @@ proto.yoresee_doc.v1.DocumentResponse.deserializeBinaryFromReader = function(msg
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 3:
@@ -15053,11 +15059,11 @@ proto.yoresee_doc.v1.DocumentResponse.deserializeBinaryFromReader = function(msg
       msg.setType(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSummary(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addTags(value);
       break;
     case 7:
@@ -15069,11 +15075,11 @@ proto.yoresee_doc.v1.DocumentResponse.deserializeBinaryFromReader = function(msg
       msg.setEditCount(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 10:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUpdatedAt(value);
       break;
     case 11:
@@ -15493,7 +15499,7 @@ proto.yoresee_doc.v1.GetDocumentContentRequest.prototype.toObject = function(opt
  */
 proto.yoresee_doc.v1.GetDocumentContentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -15506,7 +15512,7 @@ documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentContentRequest}
  */
 proto.yoresee_doc.v1.GetDocumentContentRequest.deserializeBinary = function(bytes) {
@@ -15531,7 +15537,7 @@ proto.yoresee_doc.v1.GetDocumentContentRequest.deserializeBinaryFromReader = fun
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     default:
@@ -15623,9 +15629,9 @@ proto.yoresee_doc.v1.GetDocumentContentResponse.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.GetDocumentContentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-document: (f = msg.getDocument()) && proto.yoresee_doc.v1.DocumentResponse.toObject(includeInstance, f),
-content: jspb.Message.getFieldWithDefault(msg, 3, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    document: (f = msg.getDocument()) && proto.yoresee_doc.v1.DocumentResponse.toObject(includeInstance, f),
+    content: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -15638,7 +15644,7 @@ content: jspb.Message.getFieldWithDefault(msg, 3, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentContentResponse}
  */
 proto.yoresee_doc.v1.GetDocumentContentResponse.deserializeBinary = function(bytes) {
@@ -15673,7 +15679,7 @@ proto.yoresee_doc.v1.GetDocumentContentResponse.deserializeBinaryFromReader = fu
       msg.setDocument(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     default:
@@ -15855,7 +15861,7 @@ proto.yoresee_doc.v1.GetDocumentSettingsRequest.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.GetDocumentSettingsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -15868,7 +15874,7 @@ documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentSettingsRequest}
  */
 proto.yoresee_doc.v1.GetDocumentSettingsRequest.deserializeBinary = function(bytes) {
@@ -15893,7 +15899,7 @@ proto.yoresee_doc.v1.GetDocumentSettingsRequest.deserializeBinaryFromReader = fu
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     default:
@@ -15985,8 +15991,8 @@ proto.yoresee_doc.v1.GetDocumentSettingsResponse.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.GetDocumentSettingsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-isPublic: (f = jspb.Message.getBooleanField(msg, 2)) == null ? undefined : f
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -15999,7 +16005,7 @@ isPublic: (f = jspb.Message.getBooleanField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentSettingsResponse}
  */
 proto.yoresee_doc.v1.GetDocumentSettingsResponse.deserializeBinary = function(bytes) {
@@ -16184,10 +16190,10 @@ proto.yoresee_doc.v1.ListRecentDocumentsRequest.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.ListRecentDocumentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-startTime: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-endTime: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    startTime: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    endTime: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -16200,7 +16206,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListRecentDocumentsRequest}
  */
 proto.yoresee_doc.v1.ListRecentDocumentsRequest.deserializeBinary = function(bytes) {
@@ -16225,11 +16231,11 @@ proto.yoresee_doc.v1.ListRecentDocumentsRequest.deserializeBinaryFromReader = fu
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStartTime(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEndTime(value);
       break;
     case 3:
@@ -16447,10 +16453,10 @@ proto.yoresee_doc.v1.ListRecentDocumentsResponse.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.ListRecentDocumentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
     proto.yoresee_doc.v1.DocumentResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -16463,7 +16469,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListRecentDocumentsResponse}
  */
 proto.yoresee_doc.v1.ListRecentDocumentsResponse.deserializeBinary = function(bytes) {
@@ -16681,7 +16687,7 @@ proto.yoresee_doc.v1.RecordRecentDocumentRequest.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.RecordRecentDocumentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -16694,7 +16700,7 @@ documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.RecordRecentDocumentRequest}
  */
 proto.yoresee_doc.v1.RecordRecentDocumentRequest.deserializeBinary = function(bytes) {
@@ -16719,7 +16725,7 @@ proto.yoresee_doc.v1.RecordRecentDocumentRequest.deserializeBinaryFromReader = f
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     default:
@@ -16811,7 +16817,7 @@ proto.yoresee_doc.v1.RecordRecentDocumentResponse.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.RecordRecentDocumentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -16824,7 +16830,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.RecordRecentDocumentResponse}
  */
 proto.yoresee_doc.v1.RecordRecentDocumentResponse.deserializeBinary = function(bytes) {
@@ -16962,9 +16968,9 @@ proto.yoresee_doc.v1.RecursiveOptions.prototype.toObject = function(opt_includeI
  */
 proto.yoresee_doc.v1.RecursiveOptions.toObject = function(includeInstance, msg) {
   var f, obj = {
-includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-recursive: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-depth: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    includeChildren: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+    recursive: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+    depth: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -16977,7 +16983,7 @@ depth: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.RecursiveOptions}
  */
 proto.yoresee_doc.v1.RecursiveOptions.deserializeBinary = function(bytes) {
@@ -17152,8 +17158,8 @@ proto.yoresee_doc.v1.TimeRange.prototype.toObject = function(opt_includeInstance
  */
 proto.yoresee_doc.v1.TimeRange.toObject = function(includeInstance, msg) {
   var f, obj = {
-start: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-end: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
+    start: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    end: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -17166,7 +17172,7 @@ end: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.TimeRange}
  */
 proto.yoresee_doc.v1.TimeRange.deserializeBinary = function(bytes) {
@@ -17191,11 +17197,11 @@ proto.yoresee_doc.v1.TimeRange.deserializeBinaryFromReader = function(msg, reade
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStart(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEnd(value);
       break;
     default:
@@ -17355,19 +17361,19 @@ proto.yoresee_doc.v1.ListDocumentsRequest.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.ListDocumentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-userExternalId: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-rootDocumentExternalId: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-titleKeyword: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-type: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-tagsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
-createTimeRange: (f = msg.getCreateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
-updateTimeRange: (f = msg.getUpdateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
-orderBy: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f,
-orderDesc: (f = jspb.Message.getBooleanField(msg, 10)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 11, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 12, 0),
-options: (f = msg.getOptions()) && proto.yoresee_doc.v1.RecursiveOptions.toObject(includeInstance, f),
-knowledgeBaseExternalId: (f = jspb.Message.getField(msg, 14)) == null ? undefined : f
+    userExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    rootDocumentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    titleKeyword: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    tagsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
+    createTimeRange: (f = msg.getCreateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
+    updateTimeRange: (f = msg.getUpdateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
+    orderBy: jspb.Message.getFieldWithDefault(msg, 9, ""),
+    orderDesc: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
+    page: jspb.Message.getFieldWithDefault(msg, 11, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 12, 0),
+    options: (f = msg.getOptions()) && proto.yoresee_doc.v1.RecursiveOptions.toObject(includeInstance, f),
+    knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 14, "")
   };
 
   if (includeInstance) {
@@ -17380,7 +17386,7 @@ knowledgeBaseExternalId: (f = jspb.Message.getField(msg, 14)) == null ? undefine
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentsRequest}
  */
 proto.yoresee_doc.v1.ListDocumentsRequest.deserializeBinary = function(bytes) {
@@ -17405,23 +17411,23 @@ proto.yoresee_doc.v1.ListDocumentsRequest.deserializeBinaryFromReader = function
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUserExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setRootDocumentExternalId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitleKeyword(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setType(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addTags(value);
       break;
     case 7:
@@ -17435,7 +17441,7 @@ proto.yoresee_doc.v1.ListDocumentsRequest.deserializeBinaryFromReader = function
       msg.setUpdateTimeRange(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setOrderBy(value);
       break;
     case 10:
@@ -17456,7 +17462,7 @@ proto.yoresee_doc.v1.ListDocumentsRequest.deserializeBinaryFromReader = function
       msg.setOptions(value);
       break;
     case 14:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseExternalId(value);
       break;
     default:
@@ -18060,10 +18066,10 @@ proto.yoresee_doc.v1.ListDocumentsResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.ListDocumentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
     proto.yoresee_doc.v1.DocumentResponse.toObject, includeInstance),
-totalCount: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    totalCount: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -18076,7 +18082,7 @@ totalCount: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentsResponse}
  */
 proto.yoresee_doc.v1.ListDocumentsResponse.deserializeBinary = function(bytes) {
@@ -18294,9 +18300,9 @@ proto.yoresee_doc.v1.GetOwnDocumentsRequest.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.GetOwnDocumentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-page: jspb.Message.getFieldWithDefault(msg, 1, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 2, 0),
-directoryOnly: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+    page: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    directoryOnly: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -18309,7 +18315,7 @@ directoryOnly: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetOwnDocumentsRequest}
  */
 proto.yoresee_doc.v1.GetOwnDocumentsRequest.deserializeBinary = function(bytes) {
@@ -18491,10 +18497,10 @@ proto.yoresee_doc.v1.GetOwnDocumentsResponse.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.GetOwnDocumentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
     proto.yoresee_doc.v1.DocumentResponse.toObject, includeInstance),
-totalCount: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    totalCount: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -18507,7 +18513,7 @@ totalCount: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetOwnDocumentsResponse}
  */
 proto.yoresee_doc.v1.GetOwnDocumentsResponse.deserializeBinary = function(bytes) {
@@ -18725,13 +18731,13 @@ proto.yoresee_doc.v1.CreateDocumentRequest.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.CreateDocumentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-title: jspb.Message.getFieldWithDefault(msg, 1, ""),
-type: jspb.Message.getFieldWithDefault(msg, 2, 0),
-containerType: jspb.Message.getFieldWithDefault(msg, 3, 0),
-knowledgeBaseExternalId: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-parentExternalId: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-templateId: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f,
-isPublic: (f = jspb.Message.getBooleanField(msg, 7)) == null ? undefined : f
+    title: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    containerType: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    templateId: jspb.Message.getFieldWithDefault(msg, 6, 0),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 7, false)
   };
 
   if (includeInstance) {
@@ -18744,7 +18750,7 @@ isPublic: (f = jspb.Message.getBooleanField(msg, 7)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateDocumentRequest}
  */
 proto.yoresee_doc.v1.CreateDocumentRequest.deserializeBinary = function(bytes) {
@@ -18769,7 +18775,7 @@ proto.yoresee_doc.v1.CreateDocumentRequest.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 2:
@@ -18781,11 +18787,11 @@ proto.yoresee_doc.v1.CreateDocumentRequest.deserializeBinaryFromReader = functio
       msg.setContainerType(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseExternalId(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 6:
@@ -19107,8 +19113,8 @@ proto.yoresee_doc.v1.CreateDocumentResponse.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.CreateDocumentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -19121,7 +19127,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateDocumentResponse}
  */
 proto.yoresee_doc.v1.CreateDocumentResponse.deserializeBinary = function(bytes) {
@@ -19151,7 +19157,7 @@ proto.yoresee_doc.v1.CreateDocumentResponse.deserializeBinaryFromReader = functi
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -19288,17 +19294,17 @@ proto.yoresee_doc.v1.KnowledgeBaseResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.KnowledgeBaseResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-name: jspb.Message.getFieldWithDefault(msg, 2, ""),
-description: jspb.Message.getFieldWithDefault(msg, 3, ""),
-cover: jspb.Message.getFieldWithDefault(msg, 4, ""),
-isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-createdAt: jspb.Message.getFieldWithDefault(msg, 6, ""),
-updatedAt: jspb.Message.getFieldWithDefault(msg, 7, ""),
-deletedAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
-creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 9, ""),
-creatorName: jspb.Message.getFieldWithDefault(msg, 10, ""),
-documentsCount: jspb.Message.getFieldWithDefault(msg, 11, 0)
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    cover: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    updatedAt: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    deletedAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 9, ""),
+    creatorName: jspb.Message.getFieldWithDefault(msg, 10, ""),
+    documentsCount: jspb.Message.getFieldWithDefault(msg, 11, 0)
   };
 
   if (includeInstance) {
@@ -19311,7 +19317,7 @@ documentsCount: jspb.Message.getFieldWithDefault(msg, 11, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.KnowledgeBaseResponse}
  */
 proto.yoresee_doc.v1.KnowledgeBaseResponse.deserializeBinary = function(bytes) {
@@ -19336,19 +19342,19 @@ proto.yoresee_doc.v1.KnowledgeBaseResponse.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCover(value);
       break;
     case 5:
@@ -19356,23 +19362,23 @@ proto.yoresee_doc.v1.KnowledgeBaseResponse.deserializeBinaryFromReader = functio
       msg.setIsPublic(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUpdatedAt(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDeletedAt(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorUserExternalId(value);
       break;
     case 10:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorName(value);
       break;
     case 11:
@@ -19718,15 +19724,15 @@ proto.yoresee_doc.v1.ListKnowledgeBasesRequest.prototype.toObject = function(opt
  */
 proto.yoresee_doc.v1.ListKnowledgeBasesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-onlyMine: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-nameKeyword: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-isPublic: (f = jspb.Message.getBooleanField(msg, 3)) == null ? undefined : f,
-createTimeRange: (f = msg.getCreateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
-updateTimeRange: (f = msg.getUpdateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
-orderBy: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f,
-orderDesc: (f = jspb.Message.getBooleanField(msg, 7)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 8, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 9, 0)
+    onlyMine: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+    nameKeyword: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+    createTimeRange: (f = msg.getCreateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
+    updateTimeRange: (f = msg.getUpdateTimeRange()) && proto.yoresee_doc.v1.TimeRange.toObject(includeInstance, f),
+    orderBy: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    orderDesc: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+    page: jspb.Message.getFieldWithDefault(msg, 8, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -19739,7 +19745,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 9, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListKnowledgeBasesRequest}
  */
 proto.yoresee_doc.v1.ListKnowledgeBasesRequest.deserializeBinary = function(bytes) {
@@ -19768,7 +19774,7 @@ proto.yoresee_doc.v1.ListKnowledgeBasesRequest.deserializeBinaryFromReader = fun
       msg.setOnlyMine(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNameKeyword(value);
       break;
     case 3:
@@ -19786,7 +19792,7 @@ proto.yoresee_doc.v1.ListKnowledgeBasesRequest.deserializeBinaryFromReader = fun
       msg.setUpdateTimeRange(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setOrderBy(value);
       break;
     case 7:
@@ -20209,10 +20215,10 @@ proto.yoresee_doc.v1.ListKnowledgeBasesResponse.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.ListKnowledgeBasesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-knowledgeBasesList: jspb.Message.toObjectList(msg.getKnowledgeBasesList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    knowledgeBasesList: jspb.Message.toObjectList(msg.getKnowledgeBasesList(),
     proto.yoresee_doc.v1.KnowledgeBaseResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -20225,7 +20231,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListKnowledgeBasesResponse}
  */
 proto.yoresee_doc.v1.ListKnowledgeBasesResponse.deserializeBinary = function(bytes) {
@@ -20443,10 +20449,10 @@ proto.yoresee_doc.v1.CreateKnowledgeBaseRequest.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.CreateKnowledgeBaseRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-name: jspb.Message.getFieldWithDefault(msg, 1, ""),
-description: jspb.Message.getFieldWithDefault(msg, 2, ""),
-cover: jspb.Message.getFieldWithDefault(msg, 3, ""),
-isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+    name: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    cover: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -20459,7 +20465,7 @@ isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateKnowledgeBaseRequest}
  */
 proto.yoresee_doc.v1.CreateKnowledgeBaseRequest.deserializeBinary = function(bytes) {
@@ -20484,15 +20490,15 @@ proto.yoresee_doc.v1.CreateKnowledgeBaseRequest.deserializeBinaryFromReader = fu
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCover(value);
       break;
     case 4:
@@ -20663,8 +20669,8 @@ proto.yoresee_doc.v1.CreateKnowledgeBaseResponse.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.CreateKnowledgeBaseResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -20677,7 +20683,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateKnowledgeBaseResponse}
  */
 proto.yoresee_doc.v1.CreateKnowledgeBaseResponse.deserializeBinary = function(bytes) {
@@ -20707,7 +20713,7 @@ proto.yoresee_doc.v1.CreateKnowledgeBaseResponse.deserializeBinaryFromReader = f
       msg.setBase(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -20844,11 +20850,11 @@ proto.yoresee_doc.v1.GetKnowledgeBaseRequest.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.GetKnowledgeBaseRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-recordRecentLog: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0),
-directoryOnly: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+    knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    recordRecentLog: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0),
+    directoryOnly: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {
@@ -20861,7 +20867,7 @@ directoryOnly: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetKnowledgeBaseRequest}
  */
 proto.yoresee_doc.v1.GetKnowledgeBaseRequest.deserializeBinary = function(bytes) {
@@ -20886,7 +20892,7 @@ proto.yoresee_doc.v1.GetKnowledgeBaseRequest.deserializeBinaryFromReader = funct
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseExternalId(value);
       break;
     case 2:
@@ -21101,11 +21107,11 @@ proto.yoresee_doc.v1.GetKnowledgeBaseResponse.prototype.toObject = function(opt_
  */
 proto.yoresee_doc.v1.GetKnowledgeBaseResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-knowledgeBase: (f = msg.getKnowledgeBase()) && proto.yoresee_doc.v1.KnowledgeBaseResponse.toObject(includeInstance, f),
-documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    knowledgeBase: (f = msg.getKnowledgeBase()) && proto.yoresee_doc.v1.KnowledgeBaseResponse.toObject(includeInstance, f),
+    documentsList: jspb.Message.toObjectList(msg.getDocumentsList(),
     proto.yoresee_doc.v1.DocumentResponse.toObject, includeInstance),
-totalCount: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    totalCount: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -21118,7 +21124,7 @@ totalCount: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetKnowledgeBaseResponse}
  */
 proto.yoresee_doc.v1.GetKnowledgeBaseResponse.deserializeBinary = function(bytes) {
@@ -21386,15 +21392,15 @@ proto.yoresee_doc.v1.UserResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.yoresee_doc.v1.UserResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-username: jspb.Message.getFieldWithDefault(msg, 2, ""),
-email: jspb.Message.getFieldWithDefault(msg, 3, ""),
-nickname: jspb.Message.getFieldWithDefault(msg, 4, ""),
-avatar: jspb.Message.getFieldWithDefault(msg, 5, ""),
-status: jspb.Message.getFieldWithDefault(msg, 6, 0),
-createdAt: jspb.Message.getFieldWithDefault(msg, 7, ""),
-updatedAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
-invitationCode: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    username: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    email: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    nickname: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    avatar: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    status: jspb.Message.getFieldWithDefault(msg, 6, 0),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    updatedAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    invitationCode: jspb.Message.getFieldWithDefault(msg, 9, "")
   };
 
   if (includeInstance) {
@@ -21407,7 +21413,7 @@ invitationCode: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UserResponse}
  */
 proto.yoresee_doc.v1.UserResponse.deserializeBinary = function(bytes) {
@@ -21432,23 +21438,23 @@ proto.yoresee_doc.v1.UserResponse.deserializeBinaryFromReader = function(msg, re
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsername(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNickname(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatar(value);
       break;
     case 6:
@@ -21456,15 +21462,15 @@ proto.yoresee_doc.v1.UserResponse.deserializeBinaryFromReader = function(msg, re
       msg.setStatus(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUpdatedAt(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setInvitationCode(value);
       break;
     default:
@@ -21774,15 +21780,15 @@ proto.yoresee_doc.v1.InvitationResponse.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.InvitationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: jspb.Message.getFieldWithDefault(msg, 1, ""),
-createdByExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-createdByName: jspb.Message.getFieldWithDefault(msg, 3, ""),
-usedCnt: jspb.Message.getFieldWithDefault(msg, 4, 0),
-maxUsedCnt: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-expiresAt: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f,
-createdAt: jspb.Message.getFieldWithDefault(msg, 7, ""),
-disabled: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-note: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
+    code: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    createdByExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    createdByName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    usedCnt: jspb.Message.getFieldWithDefault(msg, 4, 0),
+    maxUsedCnt: jspb.Message.getFieldWithDefault(msg, 5, 0),
+    expiresAt: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    disabled: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+    note: jspb.Message.getFieldWithDefault(msg, 9, "")
   };
 
   if (includeInstance) {
@@ -21795,7 +21801,7 @@ note: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.InvitationResponse}
  */
 proto.yoresee_doc.v1.InvitationResponse.deserializeBinary = function(bytes) {
@@ -21820,15 +21826,15 @@ proto.yoresee_doc.v1.InvitationResponse.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCode(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedByExternalId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedByName(value);
       break;
     case 4:
@@ -21840,11 +21846,11 @@ proto.yoresee_doc.v1.InvitationResponse.deserializeBinaryFromReader = function(m
       msg.setMaxUsedCnt(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExpiresAt(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 8:
@@ -21852,7 +21858,7 @@ proto.yoresee_doc.v1.InvitationResponse.deserializeBinaryFromReader = function(m
       msg.setDisabled(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNote(value);
       break;
     default:
@@ -22198,11 +22204,11 @@ proto.yoresee_doc.v1.InvitationRecordResponse.prototype.toObject = function(opt_
  */
 proto.yoresee_doc.v1.InvitationRecordResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: jspb.Message.getFieldWithDefault(msg, 1, ""),
-usedBy: jspb.Message.getFieldWithDefault(msg, 2, ""),
-usedByExternalId: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-usedAt: jspb.Message.getFieldWithDefault(msg, 4, ""),
-status: jspb.Message.getFieldWithDefault(msg, 5, "")
+    code: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    usedBy: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    usedByExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    usedAt: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    status: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -22215,7 +22221,7 @@ status: jspb.Message.getFieldWithDefault(msg, 5, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.InvitationRecordResponse}
  */
 proto.yoresee_doc.v1.InvitationRecordResponse.deserializeBinary = function(bytes) {
@@ -22240,23 +22246,23 @@ proto.yoresee_doc.v1.InvitationRecordResponse.deserializeBinaryFromReader = func
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCode(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsedBy(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsedByExternalId(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsedAt(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStatus(value);
       break;
     default:
@@ -22466,18 +22472,18 @@ proto.yoresee_doc.v1.ListInvitationsRequest.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.ListInvitationsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-maxUsedCnt: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-expiresAtStart: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-expiresAtEnd: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-createdAtStart: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-createdAtEnd: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f,
-disabled: (f = jspb.Message.getBooleanField(msg, 7)) == null ? undefined : f,
-orderBy: (f = jspb.Message.getField(msg, 8)) == null ? undefined : f,
-orderDesc: (f = jspb.Message.getBooleanField(msg, 9)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 10, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 11, 0),
-onlyMine: (f = jspb.Message.getBooleanField(msg, 12)) == null ? undefined : f,
-keyword: (f = jspb.Message.getField(msg, 13)) == null ? undefined : f
+    maxUsedCnt: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    expiresAtStart: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    expiresAtEnd: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    createdAtStart: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    createdAtEnd: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    disabled: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+    orderBy: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    orderDesc: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+    page: jspb.Message.getFieldWithDefault(msg, 10, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 11, 0),
+    onlyMine: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
+    keyword: jspb.Message.getFieldWithDefault(msg, 13, "")
   };
 
   if (includeInstance) {
@@ -22490,7 +22496,7 @@ keyword: (f = jspb.Message.getField(msg, 13)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListInvitationsRequest}
  */
 proto.yoresee_doc.v1.ListInvitationsRequest.deserializeBinary = function(bytes) {
@@ -22519,19 +22525,19 @@ proto.yoresee_doc.v1.ListInvitationsRequest.deserializeBinaryFromReader = functi
       msg.setMaxUsedCnt(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExpiresAtStart(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExpiresAtEnd(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAtStart(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAtEnd(value);
       break;
     case 7:
@@ -22539,7 +22545,7 @@ proto.yoresee_doc.v1.ListInvitationsRequest.deserializeBinaryFromReader = functi
       msg.setDisabled(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setOrderBy(value);
       break;
     case 9:
@@ -22559,7 +22565,7 @@ proto.yoresee_doc.v1.ListInvitationsRequest.deserializeBinaryFromReader = functi
       msg.setOnlyMine(value);
       break;
     case 13:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     default:
@@ -23113,10 +23119,10 @@ proto.yoresee_doc.v1.ListInvitationsResponse.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.ListInvitationsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-invitationsList: jspb.Message.toObjectList(msg.getInvitationsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    invitationsList: jspb.Message.toObjectList(msg.getInvitationsList(),
     proto.yoresee_doc.v1.InvitationResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -23129,7 +23135,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListInvitationsResponse}
  */
 proto.yoresee_doc.v1.ListInvitationsResponse.deserializeBinary = function(bytes) {
@@ -23347,9 +23353,9 @@ proto.yoresee_doc.v1.CreateInvitationRequest.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.CreateInvitationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-maxUsedCnt: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-expiresAt: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-note: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
+    maxUsedCnt: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    expiresAt: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    note: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -23362,7 +23368,7 @@ note: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateInvitationRequest}
  */
 proto.yoresee_doc.v1.CreateInvitationRequest.deserializeBinary = function(bytes) {
@@ -23391,11 +23397,11 @@ proto.yoresee_doc.v1.CreateInvitationRequest.deserializeBinaryFromReader = funct
       msg.setMaxUsedCnt(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExpiresAt(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNote(value);
       break;
     default:
@@ -23591,8 +23597,8 @@ proto.yoresee_doc.v1.CreateInvitationResponse.prototype.toObject = function(opt_
  */
 proto.yoresee_doc.v1.CreateInvitationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-invitation: (f = msg.getInvitation()) && proto.yoresee_doc.v1.InvitationResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    invitation: (f = msg.getInvitation()) && proto.yoresee_doc.v1.InvitationResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -23605,7 +23611,7 @@ invitation: (f = msg.getInvitation()) && proto.yoresee_doc.v1.InvitationResponse
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateInvitationResponse}
  */
 proto.yoresee_doc.v1.CreateInvitationResponse.deserializeBinary = function(bytes) {
@@ -23793,11 +23799,11 @@ proto.yoresee_doc.v1.UpdateInvitationRequest.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.UpdateInvitationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: jspb.Message.getFieldWithDefault(msg, 1, ""),
-maxUsedCnt: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-expiresAt: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-disabled: (f = jspb.Message.getBooleanField(msg, 4)) == null ? undefined : f,
-note: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
+    code: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    maxUsedCnt: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    expiresAt: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    disabled: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+    note: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -23810,7 +23816,7 @@ note: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateInvitationRequest}
  */
 proto.yoresee_doc.v1.UpdateInvitationRequest.deserializeBinary = function(bytes) {
@@ -23835,7 +23841,7 @@ proto.yoresee_doc.v1.UpdateInvitationRequest.deserializeBinaryFromReader = funct
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCode(value);
       break;
     case 2:
@@ -23843,7 +23849,7 @@ proto.yoresee_doc.v1.UpdateInvitationRequest.deserializeBinaryFromReader = funct
       msg.setMaxUsedCnt(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExpiresAt(value);
       break;
     case 4:
@@ -23851,7 +23857,7 @@ proto.yoresee_doc.v1.UpdateInvitationRequest.deserializeBinaryFromReader = funct
       msg.setDisabled(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNote(value);
       break;
     default:
@@ -24115,7 +24121,7 @@ proto.yoresee_doc.v1.UpdateInvitationResponse.prototype.toObject = function(opt_
  */
 proto.yoresee_doc.v1.UpdateInvitationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -24128,7 +24134,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateInvitationResponse}
  */
 proto.yoresee_doc.v1.UpdateInvitationResponse.deserializeBinary = function(bytes) {
@@ -24266,7 +24272,7 @@ proto.yoresee_doc.v1.DeleteInvitationRequest.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.DeleteInvitationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: jspb.Message.getFieldWithDefault(msg, 1, "")
+    code: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -24279,7 +24285,7 @@ code: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteInvitationRequest}
  */
 proto.yoresee_doc.v1.DeleteInvitationRequest.deserializeBinary = function(bytes) {
@@ -24304,7 +24310,7 @@ proto.yoresee_doc.v1.DeleteInvitationRequest.deserializeBinaryFromReader = funct
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCode(value);
       break;
     default:
@@ -24396,7 +24402,7 @@ proto.yoresee_doc.v1.DeleteInvitationResponse.prototype.toObject = function(opt_
  */
 proto.yoresee_doc.v1.DeleteInvitationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -24409,7 +24415,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteInvitationResponse}
  */
 proto.yoresee_doc.v1.DeleteInvitationResponse.deserializeBinary = function(bytes) {
@@ -24547,14 +24553,14 @@ proto.yoresee_doc.v1.ListInvitationRecordsRequest.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.ListInvitationRecordsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-status: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-usedAtStart: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-usedAtEnd: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 5, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 6, 0),
-onlyMine: (f = jspb.Message.getBooleanField(msg, 7)) == null ? undefined : f,
-keyword: (f = jspb.Message.getField(msg, 8)) == null ? undefined : f
+    code: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    status: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    usedAtStart: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    usedAtEnd: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 5, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 6, 0),
+    onlyMine: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+    keyword: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -24567,7 +24573,7 @@ keyword: (f = jspb.Message.getField(msg, 8)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListInvitationRecordsRequest}
  */
 proto.yoresee_doc.v1.ListInvitationRecordsRequest.deserializeBinary = function(bytes) {
@@ -24592,19 +24598,19 @@ proto.yoresee_doc.v1.ListInvitationRecordsRequest.deserializeBinaryFromReader = 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCode(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStatus(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsedAtStart(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUsedAtEnd(value);
       break;
     case 5:
@@ -24620,7 +24626,7 @@ proto.yoresee_doc.v1.ListInvitationRecordsRequest.deserializeBinaryFromReader = 
       msg.setOnlyMine(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKeyword(value);
       break;
     default:
@@ -25002,10 +25008,10 @@ proto.yoresee_doc.v1.ListInvitationRecordsResponse.prototype.toObject = function
  */
 proto.yoresee_doc.v1.ListInvitationRecordsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-recordsList: jspb.Message.toObjectList(msg.getRecordsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    recordsList: jspb.Message.toObjectList(msg.getRecordsList(),
     proto.yoresee_doc.v1.InvitationRecordResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -25018,7 +25024,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListInvitationRecordsResponse}
  */
 proto.yoresee_doc.v1.ListInvitationRecordsResponse.deserializeBinary = function(bytes) {
@@ -25236,13 +25242,13 @@ proto.yoresee_doc.v1.Notification.prototype.toObject = function(opt_includeInsta
  */
 proto.yoresee_doc.v1.Notification.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-type: jspb.Message.getFieldWithDefault(msg, 2, ""),
-status: jspb.Message.getFieldWithDefault(msg, 3, ""),
-title: jspb.Message.getFieldWithDefault(msg, 4, ""),
-content: jspb.Message.getFieldWithDefault(msg, 5, ""),
-payload: jspb.Message.getFieldWithDefault(msg, 6, ""),
-createdAt: jspb.Message.getFieldWithDefault(msg, 7, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    status: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    title: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    payload: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 7, "")
   };
 
   if (includeInstance) {
@@ -25255,7 +25261,7 @@ createdAt: jspb.Message.getFieldWithDefault(msg, 7, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.Notification}
  */
 proto.yoresee_doc.v1.Notification.deserializeBinary = function(bytes) {
@@ -25280,31 +25286,31 @@ proto.yoresee_doc.v1.Notification.deserializeBinaryFromReader = function(msg, re
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setType(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStatus(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPayload(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     default:
@@ -25553,11 +25559,11 @@ proto.yoresee_doc.v1.CreateNotificationRequest.prototype.toObject = function(opt
  */
 proto.yoresee_doc.v1.CreateNotificationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-receiverExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f,
-type: jspb.Message.getFieldWithDefault(msg, 2, ""),
-title: jspb.Message.getFieldWithDefault(msg, 3, ""),
-content: jspb.Message.getFieldWithDefault(msg, 4, ""),
-payloadJson: jspb.Message.getFieldWithDefault(msg, 5, "")
+    receiverExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f,
+    type: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    title: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    payloadJson: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -25570,7 +25576,7 @@ payloadJson: jspb.Message.getFieldWithDefault(msg, 5, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateNotificationRequest}
  */
 proto.yoresee_doc.v1.CreateNotificationRequest.deserializeBinary = function(bytes) {
@@ -25595,23 +25601,23 @@ proto.yoresee_doc.v1.CreateNotificationRequest.deserializeBinaryFromReader = fun
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addReceiverExternalIds(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setType(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPayloadJson(value);
       break;
     default:
@@ -25822,7 +25828,7 @@ proto.yoresee_doc.v1.CreateNotificationResponse.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.CreateNotificationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -25835,7 +25841,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateNotificationResponse}
  */
 proto.yoresee_doc.v1.CreateNotificationResponse.deserializeBinary = function(bytes) {
@@ -25973,9 +25979,9 @@ proto.yoresee_doc.v1.ListNotificationsRequest.prototype.toObject = function(opt_
  */
 proto.yoresee_doc.v1.ListNotificationsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-page: jspb.Message.getFieldWithDefault(msg, 1, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 2, 0),
-status: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
+    page: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    status: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -25988,7 +25994,7 @@ status: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListNotificationsRequest}
  */
 proto.yoresee_doc.v1.ListNotificationsRequest.deserializeBinary = function(bytes) {
@@ -26021,7 +26027,7 @@ proto.yoresee_doc.v1.ListNotificationsRequest.deserializeBinaryFromReader = func
       msg.setPageSize(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStatus(value);
       break;
     default:
@@ -26188,10 +26194,10 @@ proto.yoresee_doc.v1.ListNotificationsResponse.prototype.toObject = function(opt
  */
 proto.yoresee_doc.v1.ListNotificationsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-notificationsList: jspb.Message.toObjectList(msg.getNotificationsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    notificationsList: jspb.Message.toObjectList(msg.getNotificationsList(),
     proto.yoresee_doc.v1.Notification.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -26204,7 +26210,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListNotificationsResponse}
  */
 proto.yoresee_doc.v1.ListNotificationsResponse.deserializeBinary = function(bytes) {
@@ -26429,7 +26435,7 @@ proto.yoresee_doc.v1.MarkNotificationsReadRequest.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.MarkNotificationsReadRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+    externalIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -26442,7 +26448,7 @@ externalIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.MarkNotificationsReadRequest}
  */
 proto.yoresee_doc.v1.MarkNotificationsReadRequest.deserializeBinary = function(bytes) {
@@ -26467,7 +26473,7 @@ proto.yoresee_doc.v1.MarkNotificationsReadRequest.deserializeBinaryFromReader = 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addExternalIds(value);
       break;
     default:
@@ -26578,7 +26584,7 @@ proto.yoresee_doc.v1.MarkNotificationsReadResponse.prototype.toObject = function
  */
 proto.yoresee_doc.v1.MarkNotificationsReadResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -26591,7 +26597,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.MarkNotificationsReadResponse}
  */
 proto.yoresee_doc.v1.MarkNotificationsReadResponse.deserializeBinary = function(bytes) {
@@ -26742,7 +26748,7 @@ proto.yoresee_doc.v1.MarkAllNotificationsReadRequest.toObject = function(include
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.MarkAllNotificationsReadRequest}
  */
 proto.yoresee_doc.v1.MarkAllNotificationsReadRequest.deserializeBinary = function(bytes) {
@@ -26830,7 +26836,7 @@ proto.yoresee_doc.v1.MarkAllNotificationsReadResponse.prototype.toObject = funct
  */
 proto.yoresee_doc.v1.MarkAllNotificationsReadResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -26843,7 +26849,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.MarkAllNotificationsReadResponse}
  */
 proto.yoresee_doc.v1.MarkAllNotificationsReadResponse.deserializeBinary = function(bytes) {
@@ -26981,12 +26987,12 @@ proto.yoresee_doc.v1.UpdateDocumentRequest.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.UpdateDocumentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-title: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-knowledgeBaseExternalId: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-parentExternalId: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-content: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-moveToContainer: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    title: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    moveToContainer: jspb.Message.getFieldWithDefault(msg, 6, 0)
   };
 
   if (includeInstance) {
@@ -26999,7 +27005,7 @@ moveToContainer: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentRequest}
  */
 proto.yoresee_doc.v1.UpdateDocumentRequest.deserializeBinary = function(bytes) {
@@ -27024,23 +27030,23 @@ proto.yoresee_doc.v1.UpdateDocumentRequest.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseExternalId(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 6:
@@ -27351,16 +27357,16 @@ proto.yoresee_doc.v1.DocumentComment.prototype.toObject = function(opt_includeIn
  */
 proto.yoresee_doc.v1.DocumentComment.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-parentExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
-content: jspb.Message.getFieldWithDefault(msg, 4, ""),
-creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 5, ""),
-creatorName: jspb.Message.getFieldWithDefault(msg, 6, ""),
-creatorAvatar: jspb.Message.getFieldWithDefault(msg, 7, ""),
-createdAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
-anchorId: jspb.Message.getFieldWithDefault(msg, 9, ""),
-quote: jspb.Message.getFieldWithDefault(msg, 10, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    creatorUserExternalId: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    creatorName: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    creatorAvatar: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    anchorId: jspb.Message.getFieldWithDefault(msg, 9, ""),
+    quote: jspb.Message.getFieldWithDefault(msg, 10, "")
   };
 
   if (includeInstance) {
@@ -27373,7 +27379,7 @@ quote: jspb.Message.getFieldWithDefault(msg, 10, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DocumentComment}
  */
 proto.yoresee_doc.v1.DocumentComment.deserializeBinary = function(bytes) {
@@ -27398,43 +27404,43 @@ proto.yoresee_doc.v1.DocumentComment.deserializeBinaryFromReader = function(msg,
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorUserExternalId(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorName(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatorAvatar(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAnchorId(value);
       break;
     case 10:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setQuote(value);
       break;
     default:
@@ -27758,12 +27764,12 @@ proto.yoresee_doc.v1.CreateDocumentCommentRequest.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.CreateDocumentCommentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-content: jspb.Message.getFieldWithDefault(msg, 2, ""),
-parentExternalId: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-anchorId: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-quote: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-mentionedUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    parentExternalId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    anchorId: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    quote: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    mentionedUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -27776,7 +27782,7 @@ mentionedUserExternalIdsList: (f = jspb.Message.getRepeatedField(msg, 6)) == nul
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateDocumentCommentRequest}
  */
 proto.yoresee_doc.v1.CreateDocumentCommentRequest.deserializeBinary = function(bytes) {
@@ -27801,27 +27807,27 @@ proto.yoresee_doc.v1.CreateDocumentCommentRequest.deserializeBinaryFromReader = 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setParentExternalId(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAnchorId(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setQuote(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addMentionedUserExternalIds(value);
       break;
     default:
@@ -28111,8 +28117,8 @@ proto.yoresee_doc.v1.CreateDocumentCommentResponse.prototype.toObject = function
  */
 proto.yoresee_doc.v1.CreateDocumentCommentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-comment: (f = msg.getComment()) && proto.yoresee_doc.v1.DocumentComment.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    comment: (f = msg.getComment()) && proto.yoresee_doc.v1.DocumentComment.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -28125,7 +28131,7 @@ comment: (f = msg.getComment()) && proto.yoresee_doc.v1.DocumentComment.toObject
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateDocumentCommentResponse}
  */
 proto.yoresee_doc.v1.CreateDocumentCommentResponse.deserializeBinary = function(bytes) {
@@ -28313,9 +28319,9 @@ proto.yoresee_doc.v1.ListDocumentCommentsRequest.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.ListDocumentCommentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-page: jspb.Message.getFieldWithDefault(msg, 2, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -28328,7 +28334,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentCommentsRequest}
  */
 proto.yoresee_doc.v1.ListDocumentCommentsRequest.deserializeBinary = function(bytes) {
@@ -28353,7 +28359,7 @@ proto.yoresee_doc.v1.ListDocumentCommentsRequest.deserializeBinaryFromReader = f
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
@@ -28510,10 +28516,10 @@ proto.yoresee_doc.v1.ListDocumentCommentsResponse.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.ListDocumentCommentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-commentsList: jspb.Message.toObjectList(msg.getCommentsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    commentsList: jspb.Message.toObjectList(msg.getCommentsList(),
     proto.yoresee_doc.v1.DocumentComment.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -28526,7 +28532,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentCommentsResponse}
  */
 proto.yoresee_doc.v1.ListDocumentCommentsResponse.deserializeBinary = function(bytes) {
@@ -28744,7 +28750,7 @@ proto.yoresee_doc.v1.DeleteDocumentCommentRequest.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.DeleteDocumentCommentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -28757,7 +28763,7 @@ externalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteDocumentCommentRequest}
  */
 proto.yoresee_doc.v1.DeleteDocumentCommentRequest.deserializeBinary = function(bytes) {
@@ -28782,7 +28788,7 @@ proto.yoresee_doc.v1.DeleteDocumentCommentRequest.deserializeBinaryFromReader = 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     default:
@@ -28874,7 +28880,7 @@ proto.yoresee_doc.v1.DeleteDocumentCommentResponse.prototype.toObject = function
  */
 proto.yoresee_doc.v1.DeleteDocumentCommentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -28887,7 +28893,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteDocumentCommentResponse}
  */
 proto.yoresee_doc.v1.DeleteDocumentCommentResponse.deserializeBinary = function(bytes) {
@@ -29025,8 +29031,8 @@ proto.yoresee_doc.v1.UpdateDocumentCommentRequest.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.UpdateDocumentCommentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-content: jspb.Message.getFieldWithDefault(msg, 2, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -29039,7 +29045,7 @@ content: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentCommentRequest}
  */
 proto.yoresee_doc.v1.UpdateDocumentCommentRequest.deserializeBinary = function(bytes) {
@@ -29064,11 +29070,11 @@ proto.yoresee_doc.v1.UpdateDocumentCommentRequest.deserializeBinaryFromReader = 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     default:
@@ -29185,8 +29191,8 @@ proto.yoresee_doc.v1.UpdateDocumentCommentResponse.prototype.toObject = function
  */
 proto.yoresee_doc.v1.UpdateDocumentCommentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-comment: (f = msg.getComment()) && proto.yoresee_doc.v1.DocumentComment.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    comment: (f = msg.getComment()) && proto.yoresee_doc.v1.DocumentComment.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -29199,7 +29205,7 @@ comment: (f = msg.getComment()) && proto.yoresee_doc.v1.DocumentComment.toObject
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentCommentResponse}
  */
 proto.yoresee_doc.v1.UpdateDocumentCommentResponse.deserializeBinary = function(bytes) {
@@ -29387,7 +29393,7 @@ proto.yoresee_doc.v1.UpdateDocumentResponse.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.UpdateDocumentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -29400,7 +29406,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentResponse}
  */
 proto.yoresee_doc.v1.UpdateDocumentResponse.deserializeBinary = function(bytes) {
@@ -29545,10 +29551,10 @@ proto.yoresee_doc.v1.UpdateDocumentMetaRequest.prototype.toObject = function(opt
  */
 proto.yoresee_doc.v1.UpdateDocumentMetaRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-title: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-summary: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-tagsList: (f = jspb.Message.getRepeatedField(msg, 4)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    title: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    summary: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    tagsList: (f = jspb.Message.getRepeatedField(msg, 4)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -29561,7 +29567,7 @@ tagsList: (f = jspb.Message.getRepeatedField(msg, 4)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentMetaRequest}
  */
 proto.yoresee_doc.v1.UpdateDocumentMetaRequest.deserializeBinary = function(bytes) {
@@ -29586,19 +29592,19 @@ proto.yoresee_doc.v1.UpdateDocumentMetaRequest.deserializeBinaryFromReader = fun
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSummary(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addTags(value);
       break;
     default:
@@ -29820,7 +29826,7 @@ proto.yoresee_doc.v1.UpdateDocumentMetaResponse.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.UpdateDocumentMetaResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -29833,7 +29839,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentMetaResponse}
  */
 proto.yoresee_doc.v1.UpdateDocumentMetaResponse.deserializeBinary = function(bytes) {
@@ -29971,8 +29977,8 @@ proto.yoresee_doc.v1.UpdateDocumentSettingsRequest.prototype.toObject = function
  */
 proto.yoresee_doc.v1.UpdateDocumentSettingsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-isPublic: (f = jspb.Message.getBooleanField(msg, 2)) == null ? undefined : f
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -29985,7 +29991,7 @@ isPublic: (f = jspb.Message.getBooleanField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentSettingsRequest}
  */
 proto.yoresee_doc.v1.UpdateDocumentSettingsRequest.deserializeBinary = function(bytes) {
@@ -30010,7 +30016,7 @@ proto.yoresee_doc.v1.UpdateDocumentSettingsRequest.deserializeBinaryFromReader =
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
@@ -30149,8 +30155,8 @@ proto.yoresee_doc.v1.UpdateDocumentSettingsResponse.prototype.toObject = functio
  */
 proto.yoresee_doc.v1.UpdateDocumentSettingsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-isPublic: (f = jspb.Message.getBooleanField(msg, 2)) == null ? undefined : f
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -30163,7 +30169,7 @@ isPublic: (f = jspb.Message.getBooleanField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateDocumentSettingsResponse}
  */
 proto.yoresee_doc.v1.UpdateDocumentSettingsResponse.deserializeBinary = function(bytes) {
@@ -30348,15 +30354,15 @@ proto.yoresee_doc.v1.AttachmentResponse.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.AttachmentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-name: jspb.Message.getFieldWithDefault(msg, 3, ""),
-size: jspb.Message.getFieldWithDefault(msg, 4, 0),
-mimeType: jspb.Message.getFieldWithDefault(msg, 5, ""),
-path: jspb.Message.getFieldWithDefault(msg, 6, ""),
-url: jspb.Message.getFieldWithDefault(msg, 7, ""),
-createdAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
-updatedAt: jspb.Message.getFieldWithDefault(msg, 9, "")
+    externalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    size: jspb.Message.getFieldWithDefault(msg, 4, 0),
+    mimeType: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    path: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    url: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    updatedAt: jspb.Message.getFieldWithDefault(msg, 9, "")
   };
 
   if (includeInstance) {
@@ -30369,7 +30375,7 @@ updatedAt: jspb.Message.getFieldWithDefault(msg, 9, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.AttachmentResponse}
  */
 proto.yoresee_doc.v1.AttachmentResponse.deserializeBinary = function(bytes) {
@@ -30394,15 +30400,15 @@ proto.yoresee_doc.v1.AttachmentResponse.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 4:
@@ -30410,23 +30416,23 @@ proto.yoresee_doc.v1.AttachmentResponse.deserializeBinaryFromReader = function(m
       msg.setSize(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setMimeType(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPath(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUrl(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUpdatedAt(value);
       break;
     default:
@@ -30718,10 +30724,10 @@ proto.yoresee_doc.v1.UploadDocumentAttachmentRequest.prototype.toObject = functi
  */
 proto.yoresee_doc.v1.UploadDocumentAttachmentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-fileContent: msg.getFileContent_asB64(),
-fileName: jspb.Message.getFieldWithDefault(msg, 3, ""),
-contentType: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    fileContent: msg.getFileContent_asB64(),
+    fileName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    contentType: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -30734,7 +30740,7 @@ contentType: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UploadDocumentAttachmentRequest}
  */
 proto.yoresee_doc.v1.UploadDocumentAttachmentRequest.deserializeBinary = function(bytes) {
@@ -30759,7 +30765,7 @@ proto.yoresee_doc.v1.UploadDocumentAttachmentRequest.deserializeBinaryFromReader
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
@@ -30767,11 +30773,11 @@ proto.yoresee_doc.v1.UploadDocumentAttachmentRequest.deserializeBinaryFromReader
       msg.setFileContent(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setFileName(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContentType(value);
       break;
     default:
@@ -30980,8 +30986,8 @@ proto.yoresee_doc.v1.UploadDocumentAttachmentResponse.prototype.toObject = funct
  */
 proto.yoresee_doc.v1.UploadDocumentAttachmentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-attachment: (f = msg.getAttachment()) && proto.yoresee_doc.v1.AttachmentResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    attachment: (f = msg.getAttachment()) && proto.yoresee_doc.v1.AttachmentResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -30994,7 +31000,7 @@ attachment: (f = msg.getAttachment()) && proto.yoresee_doc.v1.AttachmentResponse
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UploadDocumentAttachmentResponse}
  */
 proto.yoresee_doc.v1.UploadDocumentAttachmentResponse.deserializeBinary = function(bytes) {
@@ -31182,7 +31188,7 @@ proto.yoresee_doc.v1.ListDocumentAttachmentsRequest.prototype.toObject = functio
  */
 proto.yoresee_doc.v1.ListDocumentAttachmentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -31195,7 +31201,7 @@ documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentAttachmentsRequest}
  */
 proto.yoresee_doc.v1.ListDocumentAttachmentsRequest.deserializeBinary = function(bytes) {
@@ -31220,7 +31226,7 @@ proto.yoresee_doc.v1.ListDocumentAttachmentsRequest.deserializeBinaryFromReader 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     default:
@@ -31319,8 +31325,8 @@ proto.yoresee_doc.v1.ListDocumentAttachmentsResponse.prototype.toObject = functi
  */
 proto.yoresee_doc.v1.ListDocumentAttachmentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-attachmentsList: jspb.Message.toObjectList(msg.getAttachmentsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    attachmentsList: jspb.Message.toObjectList(msg.getAttachmentsList(),
     proto.yoresee_doc.v1.AttachmentResponse.toObject, includeInstance)
   };
 
@@ -31334,7 +31340,7 @@ attachmentsList: jspb.Message.toObjectList(msg.getAttachmentsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentAttachmentsResponse}
  */
 proto.yoresee_doc.v1.ListDocumentAttachmentsResponse.deserializeBinary = function(bytes) {
@@ -31523,8 +31529,8 @@ proto.yoresee_doc.v1.DeleteDocumentAttachmentRequest.prototype.toObject = functi
  */
 proto.yoresee_doc.v1.DeleteDocumentAttachmentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-attachmentExternalId: jspb.Message.getFieldWithDefault(msg, 2, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    attachmentExternalId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -31537,7 +31543,7 @@ attachmentExternalId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteDocumentAttachmentRequest}
  */
 proto.yoresee_doc.v1.DeleteDocumentAttachmentRequest.deserializeBinary = function(bytes) {
@@ -31562,11 +31568,11 @@ proto.yoresee_doc.v1.DeleteDocumentAttachmentRequest.deserializeBinaryFromReader
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAttachmentExternalId(value);
       break;
     default:
@@ -31683,7 +31689,7 @@ proto.yoresee_doc.v1.DeleteDocumentAttachmentResponse.prototype.toObject = funct
  */
 proto.yoresee_doc.v1.DeleteDocumentAttachmentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -31696,7 +31702,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteDocumentAttachmentResponse}
  */
 proto.yoresee_doc.v1.DeleteDocumentAttachmentResponse.deserializeBinary = function(bytes) {
@@ -31834,11 +31840,11 @@ proto.yoresee_doc.v1.DocumentVersionResponse.prototype.toObject = function(opt_i
  */
 proto.yoresee_doc.v1.DocumentVersionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-version: jspb.Message.getFieldWithDefault(msg, 1, 0),
-title: jspb.Message.getFieldWithDefault(msg, 2, ""),
-content: jspb.Message.getFieldWithDefault(msg, 3, ""),
-changeSummary: jspb.Message.getFieldWithDefault(msg, 4, ""),
-createdAt: jspb.Message.getFieldWithDefault(msg, 5, "")
+    version: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    title: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    changeSummary: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    createdAt: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -31851,7 +31857,7 @@ createdAt: jspb.Message.getFieldWithDefault(msg, 5, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DocumentVersionResponse}
  */
 proto.yoresee_doc.v1.DocumentVersionResponse.deserializeBinary = function(bytes) {
@@ -31880,19 +31886,19 @@ proto.yoresee_doc.v1.DocumentVersionResponse.deserializeBinaryFromReader = funct
       msg.setVersion(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTitle(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setChangeSummary(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     default:
@@ -32084,9 +32090,9 @@ proto.yoresee_doc.v1.ListDocumentVersionsRequest.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.ListDocumentVersionsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-page: jspb.Message.getFieldWithDefault(msg, 2, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -32099,7 +32105,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentVersionsRequest}
  */
 proto.yoresee_doc.v1.ListDocumentVersionsRequest.deserializeBinary = function(bytes) {
@@ -32124,7 +32130,7 @@ proto.yoresee_doc.v1.ListDocumentVersionsRequest.deserializeBinaryFromReader = f
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
@@ -32281,10 +32287,10 @@ proto.yoresee_doc.v1.ListDocumentVersionsResponse.prototype.toObject = function(
  */
 proto.yoresee_doc.v1.ListDocumentVersionsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-versionsList: jspb.Message.toObjectList(msg.getVersionsList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    versionsList: jspb.Message.toObjectList(msg.getVersionsList(),
     proto.yoresee_doc.v1.DocumentVersionResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -32297,7 +32303,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListDocumentVersionsResponse}
  */
 proto.yoresee_doc.v1.ListDocumentVersionsResponse.deserializeBinary = function(bytes) {
@@ -32515,8 +32521,8 @@ proto.yoresee_doc.v1.GetDocumentVersionContentRequest.prototype.toObject = funct
  */
 proto.yoresee_doc.v1.GetDocumentVersionContentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-version: jspb.Message.getFieldWithDefault(msg, 2, 0)
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    version: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -32529,7 +32535,7 @@ version: jspb.Message.getFieldWithDefault(msg, 2, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentVersionContentRequest}
  */
 proto.yoresee_doc.v1.GetDocumentVersionContentRequest.deserializeBinary = function(bytes) {
@@ -32554,7 +32560,7 @@ proto.yoresee_doc.v1.GetDocumentVersionContentRequest.deserializeBinaryFromReade
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
@@ -32675,8 +32681,8 @@ proto.yoresee_doc.v1.GetDocumentVersionContentResponse.prototype.toObject = func
  */
 proto.yoresee_doc.v1.GetDocumentVersionContentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-version: (f = msg.getVersion()) && proto.yoresee_doc.v1.DocumentVersionResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    version: (f = msg.getVersion()) && proto.yoresee_doc.v1.DocumentVersionResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -32689,7 +32695,7 @@ version: (f = msg.getVersion()) && proto.yoresee_doc.v1.DocumentVersionResponse.
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentVersionContentResponse}
  */
 proto.yoresee_doc.v1.GetDocumentVersionContentResponse.deserializeBinary = function(bytes) {
@@ -32877,7 +32883,7 @@ proto.yoresee_doc.v1.GetDocumentYjsSnapshotRequest.prototype.toObject = function
  */
 proto.yoresee_doc.v1.GetDocumentYjsSnapshotRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -32890,7 +32896,7 @@ documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentYjsSnapshotRequest}
  */
 proto.yoresee_doc.v1.GetDocumentYjsSnapshotRequest.deserializeBinary = function(bytes) {
@@ -32915,7 +32921,7 @@ proto.yoresee_doc.v1.GetDocumentYjsSnapshotRequest.deserializeBinaryFromReader =
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     default:
@@ -33007,8 +33013,8 @@ proto.yoresee_doc.v1.GetDocumentYjsSnapshotResponse.prototype.toObject = functio
  */
 proto.yoresee_doc.v1.GetDocumentYjsSnapshotResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-state: msg.getState_asB64()
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    state: msg.getState_asB64()
   };
 
   if (includeInstance) {
@@ -33021,7 +33027,7 @@ state: msg.getState_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetDocumentYjsSnapshotResponse}
  */
 proto.yoresee_doc.v1.GetDocumentYjsSnapshotResponse.deserializeBinary = function(bytes) {
@@ -33212,8 +33218,8 @@ proto.yoresee_doc.v1.SaveDocumentYjsSnapshotRequest.prototype.toObject = functio
  */
 proto.yoresee_doc.v1.SaveDocumentYjsSnapshotRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-state: msg.getState_asB64()
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    state: msg.getState_asB64()
   };
 
   if (includeInstance) {
@@ -33226,7 +33232,7 @@ state: msg.getState_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SaveDocumentYjsSnapshotRequest}
  */
 proto.yoresee_doc.v1.SaveDocumentYjsSnapshotRequest.deserializeBinary = function(bytes) {
@@ -33251,7 +33257,7 @@ proto.yoresee_doc.v1.SaveDocumentYjsSnapshotRequest.deserializeBinaryFromReader 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     case 2:
@@ -33396,7 +33402,7 @@ proto.yoresee_doc.v1.SaveDocumentYjsSnapshotResponse.prototype.toObject = functi
  */
 proto.yoresee_doc.v1.SaveDocumentYjsSnapshotResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -33409,7 +33415,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.SaveDocumentYjsSnapshotResponse}
  */
 proto.yoresee_doc.v1.SaveDocumentYjsSnapshotResponse.deserializeBinary = function(bytes) {
@@ -33547,10 +33553,10 @@ proto.yoresee_doc.v1.ListRecentKnowledgeBasesRequest.prototype.toObject = functi
  */
 proto.yoresee_doc.v1.ListRecentKnowledgeBasesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-startTime: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-endTime: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    startTime: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    endTime: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -33563,7 +33569,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListRecentKnowledgeBasesRequest}
  */
 proto.yoresee_doc.v1.ListRecentKnowledgeBasesRequest.deserializeBinary = function(bytes) {
@@ -33588,11 +33594,11 @@ proto.yoresee_doc.v1.ListRecentKnowledgeBasesRequest.deserializeBinaryFromReader
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStartTime(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEndTime(value);
       break;
     case 3:
@@ -33810,10 +33816,10 @@ proto.yoresee_doc.v1.ListRecentKnowledgeBasesResponse.prototype.toObject = funct
  */
 proto.yoresee_doc.v1.ListRecentKnowledgeBasesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-knowledgeBasesList: jspb.Message.toObjectList(msg.getKnowledgeBasesList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    knowledgeBasesList: jspb.Message.toObjectList(msg.getKnowledgeBasesList(),
     proto.yoresee_doc.v1.KnowledgeBaseResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -33826,7 +33832,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListRecentKnowledgeBasesResponse}
  */
 proto.yoresee_doc.v1.ListRecentKnowledgeBasesResponse.deserializeBinary = function(bytes) {
@@ -34044,10 +34050,10 @@ proto.yoresee_doc.v1.CreateTemplateRequest.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.CreateTemplateRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-targetContainer: jspb.Message.getFieldWithDefault(msg, 1, 0),
-knowledgeBaseId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-templateContent: jspb.Message.getFieldWithDefault(msg, 3, ""),
-type: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    targetContainer: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    knowledgeBaseId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    templateContent: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -34060,7 +34066,7 @@ type: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateTemplateRequest}
  */
 proto.yoresee_doc.v1.CreateTemplateRequest.deserializeBinary = function(bytes) {
@@ -34089,11 +34095,11 @@ proto.yoresee_doc.v1.CreateTemplateRequest.deserializeBinaryFromReader = functio
       msg.setTargetContainer(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTemplateContent(value);
       break;
     case 4:
@@ -34264,7 +34270,7 @@ proto.yoresee_doc.v1.CreateTemplateResponse.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.CreateTemplateResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -34277,7 +34283,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.CreateTemplateResponse}
  */
 proto.yoresee_doc.v1.CreateTemplateResponse.deserializeBinary = function(bytes) {
@@ -34422,16 +34428,16 @@ proto.yoresee_doc.v1.TemplateResponse.prototype.toObject = function(opt_includeI
  */
 proto.yoresee_doc.v1.TemplateResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-id: jspb.Message.getFieldWithDefault(msg, 1, 0),
-name: jspb.Message.getFieldWithDefault(msg, 2, ""),
-description: jspb.Message.getFieldWithDefault(msg, 3, ""),
-content: jspb.Message.getFieldWithDefault(msg, 4, ""),
-scope: jspb.Message.getFieldWithDefault(msg, 5, ""),
-knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 6, ""),
-tagsList: (f = jspb.Message.getRepeatedField(msg, 7)) == null ? undefined : f,
-createdAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
-updatedAt: jspb.Message.getFieldWithDefault(msg, 9, ""),
-type: jspb.Message.getFieldWithDefault(msg, 10, 0)
+    id: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    content: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    scope: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    knowledgeBaseExternalId: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    tagsList: (f = jspb.Message.getRepeatedField(msg, 7)) == null ? undefined : f,
+    createdAt: jspb.Message.getFieldWithDefault(msg, 8, ""),
+    updatedAt: jspb.Message.getFieldWithDefault(msg, 9, ""),
+    type: jspb.Message.getFieldWithDefault(msg, 10, 0)
   };
 
   if (includeInstance) {
@@ -34444,7 +34450,7 @@ type: jspb.Message.getFieldWithDefault(msg, 10, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.TemplateResponse}
  */
 proto.yoresee_doc.v1.TemplateResponse.deserializeBinary = function(bytes) {
@@ -34473,35 +34479,35 @@ proto.yoresee_doc.v1.TemplateResponse.deserializeBinaryFromReader = function(msg
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setScope(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseExternalId(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addTags(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCreatedAt(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setUpdatedAt(value);
       break;
     case 10:
@@ -34841,15 +34847,15 @@ proto.yoresee_doc.v1.ListTemplatesRequest.prototype.toObject = function(opt_incl
  */
 proto.yoresee_doc.v1.ListTemplatesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-onlyMine: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-targetContainer: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-knowledgeBaseId: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-nameKeyword: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
-orderBy: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
-orderDesc: (f = jspb.Message.getBooleanField(msg, 6)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 7, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 8, 0),
-type: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
+    onlyMine: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+    targetContainer: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    knowledgeBaseId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    nameKeyword: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    orderBy: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    orderDesc: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+    page: jspb.Message.getFieldWithDefault(msg, 7, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 8, 0),
+    type: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -34862,7 +34868,7 @@ type: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListTemplatesRequest}
  */
 proto.yoresee_doc.v1.ListTemplatesRequest.deserializeBinary = function(bytes) {
@@ -34895,15 +34901,15 @@ proto.yoresee_doc.v1.ListTemplatesRequest.deserializeBinaryFromReader = function
       msg.setTargetContainer(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setKnowledgeBaseId(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNameKeyword(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setOrderBy(value);
       break;
     case 6:
@@ -35326,10 +35332,10 @@ proto.yoresee_doc.v1.ListTemplatesResponse.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.ListTemplatesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-templatesList: jspb.Message.toObjectList(msg.getTemplatesList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    templatesList: jspb.Message.toObjectList(msg.getTemplatesList(),
     proto.yoresee_doc.v1.TemplateResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -35342,7 +35348,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListTemplatesResponse}
  */
 proto.yoresee_doc.v1.ListTemplatesResponse.deserializeBinary = function(bytes) {
@@ -35560,8 +35566,8 @@ proto.yoresee_doc.v1.GetTemplateRequest.prototype.toObject = function(opt_includ
  */
 proto.yoresee_doc.v1.GetTemplateRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-templateId: jspb.Message.getFieldWithDefault(msg, 1, 0),
-recordRecentLog: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+    templateId: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    recordRecentLog: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -35574,7 +35580,7 @@ recordRecentLog: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetTemplateRequest}
  */
 proto.yoresee_doc.v1.GetTemplateRequest.deserializeBinary = function(bytes) {
@@ -35720,8 +35726,8 @@ proto.yoresee_doc.v1.GetTemplateResponse.prototype.toObject = function(opt_inclu
  */
 proto.yoresee_doc.v1.GetTemplateResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-template: (f = msg.getTemplate()) && proto.yoresee_doc.v1.TemplateResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    template: (f = msg.getTemplate()) && proto.yoresee_doc.v1.TemplateResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -35734,7 +35740,7 @@ template: (f = msg.getTemplate()) && proto.yoresee_doc.v1.TemplateResponse.toObj
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.GetTemplateResponse}
  */
 proto.yoresee_doc.v1.GetTemplateResponse.deserializeBinary = function(bytes) {
@@ -35922,10 +35928,10 @@ proto.yoresee_doc.v1.UpdateTemplateSettingsRequest.prototype.toObject = function
  */
 proto.yoresee_doc.v1.UpdateTemplateSettingsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-templateId: jspb.Message.getFieldWithDefault(msg, 1, 0),
-name: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-description: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
-isPublic: (f = jspb.Message.getBooleanField(msg, 4)) == null ? undefined : f
+    templateId: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    description: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -35938,7 +35944,7 @@ isPublic: (f = jspb.Message.getBooleanField(msg, 4)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateTemplateSettingsRequest}
  */
 proto.yoresee_doc.v1.UpdateTemplateSettingsRequest.deserializeBinary = function(bytes) {
@@ -35967,11 +35973,11 @@ proto.yoresee_doc.v1.UpdateTemplateSettingsRequest.deserializeBinaryFromReader =
       msg.setTemplateId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDescription(value);
       break;
     case 4:
@@ -36196,7 +36202,7 @@ proto.yoresee_doc.v1.UpdateTemplateSettingsResponse.prototype.toObject = functio
  */
 proto.yoresee_doc.v1.UpdateTemplateSettingsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -36209,7 +36215,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.UpdateTemplateSettingsResponse}
  */
 proto.yoresee_doc.v1.UpdateTemplateSettingsResponse.deserializeBinary = function(bytes) {
@@ -36347,7 +36353,7 @@ proto.yoresee_doc.v1.DeleteDocumentRequest.prototype.toObject = function(opt_inc
  */
 proto.yoresee_doc.v1.DeleteDocumentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
+    documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -36360,7 +36366,7 @@ documentExternalId: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteDocumentRequest}
  */
 proto.yoresee_doc.v1.DeleteDocumentRequest.deserializeBinary = function(bytes) {
@@ -36385,7 +36391,7 @@ proto.yoresee_doc.v1.DeleteDocumentRequest.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setDocumentExternalId(value);
       break;
     default:
@@ -36477,7 +36483,7 @@ proto.yoresee_doc.v1.DeleteDocumentResponse.prototype.toObject = function(opt_in
  */
 proto.yoresee_doc.v1.DeleteDocumentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -36490,7 +36496,7 @@ base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.DeleteDocumentResponse}
  */
 proto.yoresee_doc.v1.DeleteDocumentResponse.deserializeBinary = function(bytes) {
@@ -36628,10 +36634,10 @@ proto.yoresee_doc.v1.ListRecentTemplatesRequest.prototype.toObject = function(op
  */
 proto.yoresee_doc.v1.ListRecentTemplatesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-startTime: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
-endTime: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
-page: jspb.Message.getFieldWithDefault(msg, 3, 0),
-pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
+    startTime: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    endTime: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    page: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -36644,7 +36650,7 @@ pageSize: jspb.Message.getFieldWithDefault(msg, 4, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListRecentTemplatesRequest}
  */
 proto.yoresee_doc.v1.ListRecentTemplatesRequest.deserializeBinary = function(bytes) {
@@ -36669,11 +36675,11 @@ proto.yoresee_doc.v1.ListRecentTemplatesRequest.deserializeBinaryFromReader = fu
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStartTime(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEndTime(value);
       break;
     case 3:
@@ -36891,10 +36897,10 @@ proto.yoresee_doc.v1.ListRecentTemplatesResponse.prototype.toObject = function(o
  */
 proto.yoresee_doc.v1.ListRecentTemplatesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
-templatesList: jspb.Message.toObjectList(msg.getTemplatesList(),
+    base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
+    templatesList: jspb.Message.toObjectList(msg.getTemplatesList(),
     proto.yoresee_doc.v1.TemplateResponse.toObject, includeInstance),
-total: jspb.Message.getFieldWithDefault(msg, 3, 0)
+    total: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -36907,7 +36913,7 @@ total: jspb.Message.getFieldWithDefault(msg, 3, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.yoresee_doc.v1.ListRecentTemplatesResponse}
  */
 proto.yoresee_doc.v1.ListRecentTemplatesResponse.deserializeBinary = function(bytes) {

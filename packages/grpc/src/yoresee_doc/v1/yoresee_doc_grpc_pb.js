@@ -1477,7 +1477,7 @@ queryTopNavDisplay: {
   },
 };
 
-exports.AuthServiceClient = grpc.makeGenericClientConstructor(AuthServiceService, 'AuthService');
+exports.AuthServiceClient = grpc.makeGenericClientConstructor(AuthServiceService);
 // documentService provides document APIs.
 var DocumentServiceService = exports.DocumentServiceService = {
   // listDocuments lists documents with filters and pagination.
@@ -1758,7 +1758,7 @@ deleteDocument: {
   },
 };
 
-exports.DocumentServiceClient = grpc.makeGenericClientConstructor(DocumentServiceService, 'DocumentService');
+exports.DocumentServiceClient = grpc.makeGenericClientConstructor(DocumentServiceService);
 // commentService provides document comment APIs.
 var CommentServiceService = exports.CommentServiceService = {
   // create a comment for document.
@@ -1811,7 +1811,7 @@ updateDocumentComment: {
   },
 };
 
-exports.CommentServiceClient = grpc.makeGenericClientConstructor(CommentServiceService, 'CommentService');
+exports.CommentServiceClient = grpc.makeGenericClientConstructor(CommentServiceService);
 // knowledgeBaseService provides knowledge base management and discovery APIs.
 var KnowledgeBaseServiceService = exports.KnowledgeBaseServiceService = {
   // list knowledge bases with filters and pagination.
@@ -1864,7 +1864,7 @@ listRecentKnowledgeBases: {
   },
 };
 
-exports.KnowledgeBaseServiceClient = grpc.makeGenericClientConstructor(KnowledgeBaseServiceService, 'KnowledgeBaseService');
+exports.KnowledgeBaseServiceClient = grpc.makeGenericClientConstructor(KnowledgeBaseServiceService);
 // systemService provides system health and info APIs.
 var SystemServiceService = exports.SystemServiceService = {
   // health returns service health status.
@@ -1893,7 +1893,7 @@ systemInfo: {
   },
 };
 
-exports.SystemServiceClient = grpc.makeGenericClientConstructor(SystemServiceService, 'SystemService');
+exports.SystemServiceClient = grpc.makeGenericClientConstructor(SystemServiceService);
 // settingService provides settings schema and update APIs.
 var SettingServiceService = exports.SettingServiceService = {
   // get settings schema with current values.
@@ -1922,7 +1922,7 @@ updateSettings: {
   },
 };
 
-exports.SettingServiceClient = grpc.makeGenericClientConstructor(SettingServiceService, 'SettingService');
+exports.SettingServiceClient = grpc.makeGenericClientConstructor(SettingServiceService);
 // membershipService provides user group and org structure management APIs.
 var MembershipServiceService = exports.MembershipServiceService = {
   // list user groups with pagination.
@@ -2107,7 +2107,7 @@ listOrgNodeMembers: {
   },
 };
 
-exports.MembershipServiceClient = grpc.makeGenericClientConstructor(MembershipServiceService, 'MembershipService');
+exports.MembershipServiceClient = grpc.makeGenericClientConstructor(MembershipServiceService);
 // invitationService provides invitation management APIs.
 var InvitationServiceService = exports.InvitationServiceService = {
   // create invitation code.
@@ -2172,7 +2172,7 @@ listInvitationRecords: {
   },
 };
 
-exports.InvitationServiceClient = grpc.makeGenericClientConstructor(InvitationServiceService, 'InvitationService');
+exports.InvitationServiceClient = grpc.makeGenericClientConstructor(InvitationServiceService);
 // notificationService provides notification APIs.
 var NotificationServiceService = exports.NotificationServiceService = {
   // create notifications (single or batch).
@@ -2225,4 +2225,4 @@ markAllNotificationsRead: {
   },
 };
 
-exports.NotificationServiceClient = grpc.makeGenericClientConstructor(NotificationServiceService, 'NotificationService');
+exports.NotificationServiceClient = grpc.makeGenericClientConstructor(NotificationServiceService);
