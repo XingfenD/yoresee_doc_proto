@@ -371,6 +371,7 @@ type SystemInfoResponse struct {
 	Base               *BaseResponse          `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
 	SystemName         string                 `protobuf:"bytes,2,opt,name=system_name,json=systemName,proto3" json:"system_name,omitempty"`
 	SystemRegisterMode string                 `protobuf:"bytes,3,opt,name=system_register_mode,json=systemRegisterMode,proto3" json:"system_register_mode,omitempty"`
+	Version            string                 `protobuf:"bytes,4,opt,name=version,proto3" json:"version,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -422,6 +423,13 @@ func (x *SystemInfoResponse) GetSystemName() string {
 func (x *SystemInfoResponse) GetSystemRegisterMode() string {
 	if x != nil {
 		return x.SystemRegisterMode
+	}
+	return ""
+}
+
+func (x *SystemInfoResponse) GetVersion() string {
+	if x != nil {
+		return x.Version
 	}
 	return ""
 }
@@ -9359,12 +9367,13 @@ const file_yoresee_doc_v1_yoresee_doc_proto_rawDesc = "" +
 	"\ttimestamp\x18\x02 \x01(\tR\ttimestamp\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x12\x18\n" +
 	"\aversion\x18\x04 \x01(\tR\aversion\"\x13\n" +
-	"\x11SystemInfoRequest\"\x99\x01\n" +
+	"\x11SystemInfoRequest\"\xb3\x01\n" +
 	"\x12SystemInfoResponse\x120\n" +
 	"\x04base\x18\x01 \x01(\v2\x1c.yoresee_doc.v1.BaseResponseR\x04base\x12\x1f\n" +
 	"\vsystem_name\x18\x02 \x01(\tR\n" +
 	"systemName\x120\n" +
-	"\x14system_register_mode\x18\x03 \x01(\tR\x12systemRegisterMode\"\xc6\x01\n" +
+	"\x14system_register_mode\x18\x03 \x01(\tR\x12systemRegisterMode\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\tR\aversion\"\xc6\x01\n" +
 	"\x11UserGroupResponse\x12\x1f\n" +
 	"\vexternal_id\x18\x01 \x01(\tR\n" +
 	"externalId\x12\x12\n" +
