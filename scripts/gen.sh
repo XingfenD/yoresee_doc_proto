@@ -21,7 +21,7 @@ protoc -I "$PROTO_DIR" \
   --connect-es_out="$CONNECT_OUT_DIR" --connect-es_opt=target=js,import_extension=.js \
   "$PROTO_DIR/yoresee_doc/v1/yoresee_doc.proto"
 
-protoc -I "$PROTO_DIR" \
+grpc_tools_node_protoc -I "$PROTO_DIR" \
   --plugin=protoc-gen-grpc="$(which grpc_tools_node_protoc_plugin)" \
   --grpc_out=grpc_js:"$GRPC_OUT_DIR" \
   --js_out=import_style=commonjs,binary:"$GRPC_OUT_DIR" \

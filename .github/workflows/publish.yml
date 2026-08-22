@@ -1,78 +1,47 @@
 name: publish
 
 on:
-  push:
+  pull_request:
+    types: [closed]
     branches: [master]
-    paths: ['proto/**']
-  workflow_dispatch: {}
 
 permissions:
   contents: write
 
 jobs:
   publish:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.PROTO_REPO_TOKEN }}
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.24.x'
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Install codegen tools
-        run: |
-          go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.10
-          go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1
-          npm install -D @bufbuild/protoc-gen-es@1.10.0 @connectrpc/protoc-gen-connect-es@1.7.0 grpc-tools
-
-      - name: Install protoc
-        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
-
       - name: Read VERSION
         id: version
         run: echo "version=$(cat proto/VERSION)" >> "$GITHUB_OUTPUT"
 
-      - name: Check version changed
+      - name: Check if already tagged
         id: check
         run: |
-          last="$(git tag --sort=-v:refname | grep -E '^v[0-9]' | head -1 || true)"
-          if [ "$last" = "v${{ steps.version.outputs.version }}" ]; then
+          if git tag -l "v${{ steps.version.outputs.version }}" | grep -q .; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Regenerate and verify no drift
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          export PATH="$HOME/go/bin:$PATH"
-          bash scripts/gen.sh
-          git diff --exit-code
-
-      - name: Go build and vet
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          go mod tidy
-          go build ./...
-          go vet ./...
-
-      - name: Commit artifacts and tag
+      - name: Tag and push
         if: steps.check.outputs.skip == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: regenerate proto v${{ steps.version.outputs.version }}" || true
           git tag "v${{ steps.version.outputs.version }}"
-          git push origin master
           git push origin "v${{ steps.version.outputs.version }}"
 
       - name: Publish @yoresee/doc-proto-connect

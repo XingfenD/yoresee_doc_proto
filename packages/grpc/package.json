@@ -4,7 +4,8 @@
   "type": "commonjs",
   "files": ["src"],
   "exports": {
-    "./*": "./src/*"
+    "./*.js": "./src/*.js",
+    "./*": "./src/*.js"
   },
   "peerDependencies": {
     "@grpc/grpc-js": "^1.12.0",
