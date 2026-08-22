@@ -92,6 +92,7 @@ export const SystemInfoResponse = /*@__PURE__*/ proto3.makeMessageType(
     { no: 1, name: "base", kind: "message", T: BaseResponse },
     { no: 2, name: "system_name", kind: "scalar", T: 9 /* ScalarType.STRING */ },
     { no: 3, name: "system_register_mode", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 4, name: "version", kind: "scalar", T: 9 /* ScalarType.STRING */ },
   ],
 );
 

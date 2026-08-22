@@ -3917,7 +3917,8 @@ proto.yoresee_doc.v1.SystemInfoResponse.toObject = function(includeInstance, msg
   var f, obj = {
     base: (f = msg.getBase()) && proto.yoresee_doc.v1.BaseResponse.toObject(includeInstance, f),
     systemName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    systemRegisterMode: jspb.Message.getFieldWithDefault(msg, 3, "")
+    systemRegisterMode: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    version: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -3967,6 +3968,10 @@ proto.yoresee_doc.v1.SystemInfoResponse.deserializeBinaryFromReader = function(m
       var value = /** @type {string} */ (reader.readString());
       msg.setSystemRegisterMode(value);
       break;
+    case 4:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setVersion(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -4015,6 +4020,13 @@ proto.yoresee_doc.v1.SystemInfoResponse.serializeBinaryToWriter = function(messa
   if (f.length > 0) {
     writer.writeString(
       3,
+      f
+    );
+  }
+  f = message.getVersion();
+  if (f.length > 0) {
+    writer.writeString(
+      4,
       f
     );
   }
@@ -4091,6 +4103,24 @@ proto.yoresee_doc.v1.SystemInfoResponse.prototype.getSystemRegisterMode = functi
  */
 proto.yoresee_doc.v1.SystemInfoResponse.prototype.setSystemRegisterMode = function(value) {
   return jspb.Message.setProto3StringField(this, 3, value);
+};
+
+
+/**
+ * optional string version = 4;
+ * @return {string}
+ */
+proto.yoresee_doc.v1.SystemInfoResponse.prototype.getVersion = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.yoresee_doc.v1.SystemInfoResponse} returns this
+ */
+proto.yoresee_doc.v1.SystemInfoResponse.prototype.setVersion = function(value) {
+  return jspb.Message.setProto3StringField(this, 4, value);
 };
 
 
